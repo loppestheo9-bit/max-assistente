@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171513">
+<title>Max</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMTcxNTEzIi8+PGVsbGlwc2UgY3g9IjUwIiBjeT0iNTQiIHJ4PSIzNCIgcnk9IjMxIiBmaWxsPSIjOTI4NzdFIi8+PGVsbGlwc2UgY3g9IjUwIiBjeT0iNTAiIHJ4PSIzMSIgcnk9IjI3IiBmaWxsPSIjQzdCOEE5Ii8+PGVsbGlwc2UgY3g9IjM5IiBjeT0iNDciIHJ4PSI2IiByeT0iOCIgZmlsbD0iIzE3MTUxMyIvPjxlbGxpcHNlIGN4PSI2MSIgY3k9IjQ3IiByeD0iNiIgcnk9IjgiIGZpbGw9IiMxNzE1MTMiLz48Y2lyY2xlIGN4PSI0MSIgY3k9IjQ0IiByPSIyIiBmaWxsPSIjRjJFQ0U2Ii8+PGNpcmNsZSBjeD0iNjMiIGN5PSI0NCIgcj0iMiIgZmlsbD0iI0YyRUNFNiIvPjxwYXRoIGQ9Ik0zOCA2NHE2LTYgMTItMXE2LTUgMTIgMXEtNiAzLTEyIDBxLTYgMy0xMiAweiIgZmlsbD0iIzExMSIvPjwvc3ZnPgo=">
+<style>:root{--bg:#171513;--p1:#211E1B;--p2:#292522;--brown:#75675D;--gray:#92877E;--beige:#C7B8A9;--tx:#F2ECE6;--tx2:#AAA097;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif}
+body.noanim *{animation:none!important;transition:none!important}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--p2)}
+.top h1{flex:1;margin:0;font-size:19px;font-weight:600;letter-spacing:.3px}
+main{padding:16px;max-width:760px;margin:0 auto;padding-bottom:110px}
+.icon-btn{background:var(--p2);color:var(--tx);border:0;border-radius:12px;width:38px;height:38px;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--p1);border:1px solid var(--p2);border-radius:var(--r);padding:14px;cursor:pointer;transition:transform .15s}
+.card:active{transform:scale(.97)}
+.card .ic{font-size:22px;opacity:.85}.card b{display:block;margin-top:8px}.card small{color:var(--tx2)}
+.panel{background:var(--p1);border:1px solid var(--p2);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.panel h3{margin:0 0 8px;font-size:15px;color:var(--beige)}
+.muted{color:var(--tx2);font-size:13px}
+.row{display:flex;gap:8px;align-items:center}.row>input,.row>select{flex:1}
+input,select,textarea{background:var(--p2);color:var(--tx);border:1px solid #3a342f;border-radius:12px;padding:10px 12px;font:inherit;width:100%}
+textarea{min-height:80px}
+button,.btn{background:var(--brown);color:var(--tx);border:0;border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer}
+button.sec{background:var(--p2)}button.danger{background:#6b3a32}
+button:disabled{opacity:.5}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hero{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.hero .mascot-slot{width:74px;height:74px}
+.chat-log{display:flex;flex-direction:column;gap:8px;min-height:50vh;margin-bottom:12px}
+.msg{max-width:85%;padding:9px 12px;border-radius:14px;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:var(--brown)}
+.msg.m{align-self:flex-start;background:var(--p2)}
+.chat-bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--p1);border-top:1px solid var(--p2);z-index:6}
+.chat-bar .row{max-width:760px;margin:0 auto}
+.mic.on{background:#8a4b3f;animation:pulse 1s infinite}
+.status{font-size:12px;color:var(--tx2);text-align:center;margin-bottom:6px;min-height:16px}
+.list-item{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--p2)}
+.list-item:last-child{border:0}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--p2);color:var(--tx2)}
+.tag.ok{background:#3d4a36;color:#cfe0c4}
+details{background:var(--p2);border-radius:12px;padding:10px 12px;margin-top:8px}
+summary{cursor:pointer;font-weight:600}
+.pre{white-space:pre-wrap;background:var(--p2);padding:12px;border-radius:12px}
+.media img,.media video{max-width:100%;border-radius:12px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--p2);border:1px solid var(--brown);padding:10px 16px;border-radius:12px;z-index:20;max-width:90%}
+/* Mascote */
+.mascot-slot{width:34px;height:34px}.mascot-slot svg{width:100%;height:100%;overflow:visible}
+.float-max{position:fixed;right:6px;top:60%;width:56px;height:56px;z-index:15;touch-action:none;filter:drop-shadow(0 4px 8px #0008)}
+.float-max.hidden{display:none}
+.mini-chat{position:fixed;right:70px;bottom:120px;width:min(300px,75vw);background:var(--p1);border:1px solid var(--brown);border-radius:var(--r);padding:10px;z-index:16}
+.mini-log{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.mini-chat .msg{font-size:13px}
+.mx .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.mx .pupils{transition:transform .4s}
+.mx.look .pupils{animation:look 7s infinite}
+.mx.think .pupils{transform:translate(2px,-3px)}
+.mx.attn .eye{animation:none;transform:scale(1.15)}
+.mx.happy .eye{transform:scaleY(.45)}
+.mx.sleep .eye{transform:scaleY(.1);animation:none}
+.mx.talk .stache{animation:talk .25s infinite alternate;transform-box:fill-box;transform-origin:center}
+.mx.doubt .browR{transform:translateY(-4px)}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes look{0%,40%{transform:none}45%,60%{transform:translateX(-3px)}65%,80%{transform:translateX(3px)}85%{transform:none}}
+@keyframes talk{to{transform:scaleY(.7) translateY(1px)}}
+@keyframes pulse{50%{opacity:.6}}
+@keyframes dots{0%{content:'.'}33%{content:'..'}66%{content:'...'}}
+.thinking::after{content:'.';animation:dots 1s steps(1) infinite}
+.msg.m{position:relative;padding-right:30px}
+.msg .copy{position:absolute;top:4px;right:4px;background:none;padding:2px 4px;font-size:13px;color:var(--tx2)}
+.msg code{background:#0003;padding:1px 5px;border-radius:6px}
+.msg pre.pre{white-space:pre-wrap;margin:6px 0;font-size:13px}
+body.mini .top,body.mini .float-max,body.mini .mini-chat{display:none!important}
+body.mini main{padding:10px 10px 100px}
+body.mini .chat-log{min-height:0}
+/* Composer estilo Claude */
+.composer{max-width:760px;margin:0 auto;background:var(--p2);border:1px solid #3a342f;border-radius:22px;padding:8px 10px}
+.composer textarea{background:none;border:0;min-height:24px;max-height:160px;resize:none;padding:6px 4px;outline:none}
+.composer .icon-btn{width:36px;height:36px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer}
+.composer .send{background:var(--beige);color:var(--bg);font-weight:700}
+.composer .plus{background:none;border:1px solid #3a342f}
+.chat-bar{background:linear-gradient(transparent,var(--bg) 30%);border:0}
+.att-prev{display:flex;gap:8px;align-items:center;padding:4px}
+.att-prev img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+.att-prev button{padding:6px 10px;font-size:13px}
+.msg .thumb{display:block;max-width:180px;border-radius:10px;margin-bottom:6px}
+.msg .thumb.big{max-width:100%;margin-top:8px}
+.msg.m{background:none;padding-left:0;max-width:100%;line-height:1.6}
+.msg.u{border-radius:18px;background:var(--p2)}
+</style>
+</head>
+<body>
+<header class="top">
+  <button id="backBtn" class="icon-btn" aria-label="Voltar" hidden>‹</button>
+  <h1 id="title">Max</h1>
+  <div id="topMascot" class="mascot-slot small"></div>
+</header>
+
+<main id="view"></main>
+
+<!-- Mascote flutuante interno (dentro do app). Sobre outros apps: serviço nativo OverlayService -->
+<div id="floatMax" class="float-max" aria-label="Abrir conversa"></div>
+<div id="miniChat" class="mini-chat" hidden>
+  <div class="mini-log" id="miniLog"></div>
+  <form id="miniForm" class="row"><input id="miniInput" placeholder="Fale com o Max..."><button>➤</button></form>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script>/* Ponte com o plugin nativo Kotlin "MaxNative".
+   No navegador (teste no PC) usa alternativas web ou informa claramente que exige o APK. */
+const Native = (() => {
+  const C = window.Capacitor;
+  const isApp = !!(C && C.isNativePlatform && C.isNativePlatform());
+  const P = isApp ? C.registerPlugin('MaxNative') : null;
+  const needApp = (o) => Promise.reject(new Error('Disponível apenas no aplicativo Android (APK): ' + o));
+  return {
+    isApp,
+    listApps: () => P ? P.listApps().then(r => r.apps) : needApp('listar aplicativos'),
+    openApp: (pkg) => P ? P.openApp({ pkg }) : needApp('abrir aplicativos'),
+    openUrl: (url) => P ? P.openUrl({ url }) : (window.open(url, '_blank'), Promise.resolve()),
+    dial: (number) => P ? P.dial({ number }) : (location.href = 'tel:' + number, Promise.resolve()),
+    battery: () => P ? P.battery() : (navigator.getBattery ? navigator.getBattery().then(b => ({ level: Math.round(b.level * 100), charging: b.charging })) : needApp('bateria')),
+    torch: (on) => P ? P.torch({ on }) : needApp('lanterna'),
+    volume: (dir) => P ? P.volume({ dir }) : needApp('volume'),
+    speak: (text, opts) => {
+      if (P) return P.speak({ text, rate: opts.rate, pitch: 1, volume: opts.volume });
+      if (!window.speechSynthesis) return Promise.resolve();
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'pt-BR'; u.rate = opts.rate; u.volume = opts.volume;
+      speechSynthesis.cancel(); speechSynthesis.speak(u); return Promise.resolve();
+    },
+    stopSpeak: () => P ? P.stopSpeak() : (window.speechSynthesis && speechSynthesis.cancel(), Promise.resolve()),
+    listen: () => {
+      if (P) return P.listen().then(r => r.text);
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return Promise.reject(new Error('Reconhecimento de voz indisponível neste navegador.'));
+      return new Promise((ok, fail) => { const r = new SR(); r.lang = 'pt-BR'; r.onresult = e => ok(e.results[0][0].transcript); r.onerror = e => fail(new Error(e.error)); r.start(); });
+    },
+    overlayPermission: () => P ? P.overlayPermission() : needApp('sobreposição'),
+    requestOverlay: () => P ? P.requestOverlay() : needApp('sobreposição'),
+    startOverlay: (size, alpha) => P ? P.startOverlay({ size, alpha }) : needApp('mascote sobre outros apps'),
+    stopOverlay: () => P ? P.stopOverlay() : needApp('mascote sobre outros apps'),
+    openAppSettings: () => P ? P.openAppSettings() : needApp('configurações'),
+    info: () => P ? P.info() : Promise.resolve({ mini: false, manufacturer: 'navegador' }),
+    closeMini: () => P ? P.closeMini() : Promise.resolve(),
+    xiaomiPermissions: () => P ? P.xiaomiPermissions() : needApp('permissões Xiaomi'),
+    xiaomiAutostart: () => P ? P.xiaomiAutostart() : needApp('início automático'),
+    batterySettings: () => P ? P.batterySettings() : needApp('bateria'),
+    micPermission: () => P ? P.micPermission() : needApp('microfone'),
+    onOpenChat: (fn) => { if (P) P.addListener('openChat', fn); }
+  };
+})();
+</script>
+<script>/* Armazenamento local persistente (localStorage do WebView: persiste entre aberturas do app). */
+/* Se o WebView não tiver localStorage (alguns conversores de APK), usa memória para não travar o app. */
+const LS = (() => { try { localStorage.setItem('max.t', '1'); localStorage.removeItem('max.t'); return localStorage; } catch { const m = {}; return { getItem: k => k in m ? m[k] : null, setItem: (k, v) => m[k] = String(v), removeItem: k => delete m[k], get length() { return Object.keys(m).length; }, key: i => Object.keys(m)[i], _keys: () => Object.keys(m), volatile: true }; } })();
+const lsKeys = () => LS._keys ? LS._keys() : Object.keys(localStorage);
+const Store = {
+  get(k, d) { try { const v = LS.getItem('max.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { LS.setItem('max.' + k, JSON.stringify(v)); } catch (e) { console.warn(e); } },
+  wipe() { lsKeys().filter(k => k.startsWith('max.')).forEach(k => LS.removeItem(k)); },
+  log(txt) { const a = Store.get('activity', []); a.unshift({ t: Date.now(), txt }); Store.set('activity', a.slice(0, 200)); }
+};
+const DEFAULT_SETTINGS = { name: 'Max', lang: 'pt-BR', speakReplies: true, voiceVol: 1, voiceRate: 1, mascotSize: 56, mascotAlpha: 1, mascotTop: 60, mascotVisible: true, animations: true, theme: 'escuro', momNumber: '', aiProxyUrl: '', aiProvider: 'claude', aiModels: {} };
+const Settings = Object.assign({}, DEFAULT_SETTINGS, Store.get('settings', {}));
+function saveSettings() { Store.set('settings', Settings); }
+
+/* Memória pessoal: itens {id, tipo, chave, valor, t} */
+const Memory = {
+  all() { return Store.get('memory', []); },
+  save(list) { Store.set('memory', list); },
+  norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w\s]/g, '').trim(); },
+  put(tipo, chave, valor) {
+    const l = Memory.all(), n = Memory.norm(chave), ex = l.find(i => Memory.norm(i.chave) === n && i.tipo === tipo);
+    if (ex) { ex.valor = valor; ex.t = Date.now(); } else l.unshift({ id: Date.now() + '' + Math.random().toString(36).slice(2, 6), tipo, chave, valor, t: Date.now() });
+    Memory.save(l);
+  },
+  find(chave) { const n = Memory.norm(chave); return Memory.all().find(i => Memory.norm(i.chave) === n) || Memory.all().find(i => Memory.norm(i.chave).includes(n) || n.includes(Memory.norm(i.chave))); },
+  del(id) { Memory.save(Memory.all().filter(i => i.id !== id)); }
+};
+</script>
+<script>/* Mascote Max em SVG: cabecinha de silicone fosco com olhos e bigode. Estados via classe CSS. */
+const Mascot = {
+  svg(id) {
+    return `<svg class="mx look" ${id ? 'id="' + id + '"' : ''} viewBox="0 0 100 100" aria-hidden="true">
+      <defs><radialGradient id="mg" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#D3C5B7"/><stop offset=".6" stop-color="#A99A8C"/><stop offset="1" stop-color="#75675D"/></radialGradient></defs>
+      <ellipse cx="50" cy="56" rx="40" ry="36" fill="url(#mg)"/>
+      <ellipse cx="38" cy="30" rx="12" ry="5" fill="#fff" opacity=".12"/>
+      <g class="eye"><ellipse cx="36" cy="50" rx="8" ry="10" fill="#1d1a17"/></g>
+      <g class="eye"><ellipse cx="64" cy="50" rx="8" ry="10" fill="#1d1a17"/></g>
+      <g class="pupils"><circle cx="38.5" cy="46" r="2.6" fill="#F2ECE6"/><circle cx="66.5" cy="46" r="2.6" fill="#F2ECE6"/></g>
+      <path class="browR" d="M57 35q7-3 14 1" stroke="#5c5049" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+      <path class="stache" d="M33 70q8-8 17-2q9-6 17 2q-8 4-17 0q-9 4-17 0z" fill="#121010"/>
+    </svg>`;
+  },
+  mount(el, id) { el.innerHTML = Mascot.svg(id); },
+  /* mood: look | attn | think | happy | sleep | talk | doubt */
+  mood(mood, ms) {
+    document.querySelectorAll('.mx').forEach(m => { m.setAttribute('class', 'mx ' + mood); });
+    clearTimeout(Mascot._t);
+    if (ms) Mascot._t = setTimeout(() => Mascot.mood('look'), ms);
+  }
+};
+</script>
+<script>/* Biblioteca offline: [pergunta/tema, explicação]. Adicione itens livremente. */
+const LIBRARY = {
+  'Geografia': [
+    ['Maior país do mundo', 'A Rússia, com cerca de 17 milhões de km².'],
+    ['Maior país do Brasil em área', 'O Amazonas, com cerca de 1,5 milhão de km².'],
+    ['Rio mais volumoso do mundo', 'O Rio Amazonas, que despeja mais água no oceano que qualquer outro.'],
+    ['Continentes', 'América, Europa, África, Ásia, Oceania e Antártida.'],
+    ['Oceanos', 'Pacífico (maior), Atlântico, Índico, Ártico e Antártico (Austral).'],
+    ['Linha do Equador', 'Linha imaginária que divide a Terra em hemisférios Norte e Sul. Passa por Macapá (AP).'],
+    ['Regiões do Brasil', 'Norte, Nordeste, Centro-Oeste, Sudeste e Sul. O Brasil tem 26 estados e o Distrito Federal.'],
+    ['Montanha mais alta', 'Monte Everest, com cerca de 8.849 m, na cordilheira do Himalaia.']
+  ],
+  'História': [
+    ['Descobrimento do Brasil', 'Em 22 de abril de 1500, a frota de Pedro Álvares Cabral chegou ao litoral da Bahia.'],
+    ['Independência do Brasil', '7 de setembro de 1822, proclamada por Dom Pedro I.'],
+    ['Abolição da escravatura', 'Lei Áurea, assinada pela princesa Isabel em 13 de maio de 1888.'],
+    ['Proclamação da República', '15 de novembro de 1889, liderada pelo marechal Deodoro da Fonseca.'],
+    ['Segunda Guerra Mundial', 'De 1939 a 1945. Aliados (EUA, URSS, Reino Unido...) contra o Eixo (Alemanha, Itália, Japão).'],
+    ['Revolução Francesa', 'Começou em 1789; derrubou a monarquia absolutista e espalhou ideias de liberdade e igualdade.'],
+    ['Chegada à Lua', 'Em 20 de julho de 1969, Neil Armstrong foi o primeiro humano a pisar na Lua (Apollo 11).']
+  ],
+  'Matemática': [
+    ['Porcentagem', 'X% de um valor = valor × X ÷ 100. Ex.: 20% de 150 = 30.'],
+    ['Regra de três', 'Se A está para B, assim como C está para X: X = B × C ÷ A.'],
+    ['Área do retângulo', 'Base × altura.'],
+    ['Área do círculo', 'π × raio². π ≈ 3,14.'],
+    ['Teorema de Pitágoras', 'Em um triângulo retângulo: hipotenusa² = cateto² + cateto².'],
+    ['Números primos', 'Divisíveis só por 1 e por eles mesmos: 2, 3, 5, 7, 11, 13, 17, 19, 23...'],
+    ['Média aritmética', 'Soma dos valores dividida pela quantidade de valores.'],
+    ['Frações', 'Para somar frações com denominadores diferentes, iguale os denominadores (MMC) e some os numeradores.']
+  ],
+  'Ciências': [
+    ['Fotossíntese', 'Processo em que plantas usam luz, água e gás carbônico para produzir glicose e liberar oxigênio.'],
+    ['Estados da matéria', 'Sólido, líquido e gasoso (e plasma, em altas temperaturas).'],
+    ['Sistema Solar', 'Mercúrio, Vênus, Terra, Marte, Júpiter (maior), Saturno, Urano e Netuno.'],
+    ['Célula', 'Menor unidade viva. Pode ser procarionte (sem núcleo) ou eucarionte (com núcleo).'],
+    ['Água', 'Fórmula H₂O: dois átomos de hidrogênio e um de oxigênio. Ferve a 100 °C ao nível do mar.'],
+    ['Gravidade', 'Força de atração entre massas. Na Terra, acelera objetos a cerca de 9,8 m/s².'],
+    ['DNA', 'Molécula que guarda as informações genéticas dos seres vivos.']
+  ],
+  'Português': [
+    ['Mas e mais', '"Mas" indica oposição (= porém). "Mais" indica quantidade.'],
+    ['Por que, porque, por quê, porquê', 'Por que: perguntas. Porque: respostas. Por quê: fim de frase. Porquê: substantivo (o motivo).'],
+    ['Mal e mau', '"Mal" é o oposto de "bem". "Mau" é o oposto de "bom".'],
+    ['Crase', 'Fusão de "a" preposição + "a" artigo: "Vou à escola". Não se usa antes de palavras masculinas.'],
+    ['Sujeito e predicado', 'Sujeito é de quem se fala; predicado é o que se diz sobre ele.'],
+    ['Há e a (tempo)', '"Há" para tempo passado (há dois dias); "a" para futuro ou distância (daqui a dois dias).']
+  ],
+  'Inglês': [
+    ['Cumprimentos', 'Hello (olá), Good morning (bom dia), Good afternoon (boa tarde), Good night (boa noite).'],
+    ['Verbo to be', 'I am, you are, he/she/it is, we are, they are.'],
+    ['Dias da semana', 'Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.'],
+    ['Perguntas', 'What (o quê), Where (onde), When (quando), Why (por quê), Who (quem), How (como).'],
+    ['Frases úteis', 'Thank you (obrigado), Please (por favor), Excuse me (com licença), I don\'t understand (não entendo).'],
+    ['Números', 'One, two, three, four, five, six, seven, eight, nine, ten.']
+  ],
+  'Tecnologia': [
+    ['Inteligência artificial', 'Área da computação que cria sistemas capazes de aprender padrões e realizar tarefas como conversar e reconhecer imagens.'],
+    ['Internet', 'Rede mundial de computadores interligados que trocam dados por protocolos como TCP/IP.'],
+    ['Wi‑Fi x dados móveis', 'Wi‑Fi usa um roteador local; dados móveis usam a rede da operadora (4G/5G).'],
+    ['Nuvem', 'Armazenamento e processamento em servidores na internet, acessíveis de qualquer lugar.'],
+    ['Android', 'Sistema operacional móvel do Google, baseado em Linux.']
+  ],
+  'Informática': [
+    ['Hardware e software', 'Hardware é a parte física; software são os programas.'],
+    ['Memória RAM', 'Memória temporária e rápida usada pelos programas em execução. Apaga ao desligar.'],
+    ['Atalhos úteis (Windows)', 'Ctrl+C copiar, Ctrl+V colar, Ctrl+Z desfazer, Win+D área de trabalho, Alt+Tab alternar janelas.'],
+    ['Senha forte', 'Use frases longas, misture letras, números e símbolos, e não repita senhas entre sites.'],
+    ['Backup', 'Cópia de segurança dos arquivos. Regra 3‑2‑1: 3 cópias, 2 mídias, 1 fora de casa.']
+  ],
+  'Capitais do mundo': [
+    ['Brasil','Brasília'],['Argentina','Buenos Aires'],['Chile','Santiago'],['Peru','Lima'],['Colômbia','Bogotá'],['Uruguai','Montevidéu'],['Paraguai','Assunção'],['Bolívia','Sucre (constitucional) e La Paz (sede do governo)'],['Venezuela','Caracas'],['Estados Unidos','Washington, D.C.'],['Canadá','Ottawa'],['México','Cidade do México'],['Portugal','Lisboa'],['Espanha','Madri'],['França','Paris'],['Itália','Roma'],['Alemanha','Berlim'],['Reino Unido','Londres'],['Rússia','Moscou'],['China','Pequim'],['Japão','Tóquio'],['Coreia do Sul','Seul'],['Índia','Nova Délhi'],['Austrália','Camberra'],['Egito','Cairo'],['África do Sul','Pretória (executiva), Cidade do Cabo e Bloemfontein'],['Nigéria','Abuja'],['Angola','Luanda'],['Moçambique','Maputo'],['Turquia','Ancara'],['Grécia','Atenas'],['Holanda (Países Baixos)','Amsterdã'],['Suíça','Berna'],['Suécia','Estocolmo'],['Noruega','Oslo'],['Irlanda','Dublin'],['Israel','Jerusalém (reconhecimento internacional limitado)'],['Arábia Saudita','Riad'],['Indonésia','Jacarta'],['Tailândia','Bangkok']
+  ],
+  'Cultura geral': [
+    ['Maior festa popular do Brasil', 'O Carnaval, com destaque para Rio de Janeiro, Salvador, Recife e Olinda.'],
+    ['Sete maravilhas do mundo moderno', 'Cristo Redentor, Machu Picchu, Chichén Itzá, Coliseu, Taj Mahal, Petra e Muralha da China.'],
+    ['Copas do Brasil', 'O Brasil é pentacampeão mundial: 1958, 1962, 1970, 1994 e 2002.'],
+    ['Machado de Assis', 'Escritor brasileiro, fundador da Academia Brasileira de Letras. Obras: Dom Casmurro, Memórias Póstumas de Brás Cubas.'],
+    ['Folclore brasileiro', 'Saci, Curupira, Boitatá, Iara, Mula sem cabeça, Boto cor‑de‑rosa.']
+  ],
+  'Cinema': [
+    ['Primeira exibição de cinema', 'Em 1895, em Paris, pelos irmãos Lumière.'],
+    ['Oscar', 'Principal prêmio do cinema dos EUA, entregue pela Academia de Artes e Ciências Cinematográficas desde 1929.'],
+    ['Cinema brasileiro', 'Filmes marcantes: O Pagador de Promessas (Palma de Ouro, 1962), Central do Brasil, Cidade de Deus, Ainda Estou Aqui (Oscar de filme internacional, 2025).'],
+    ['Roteiro', 'Documento com cenas, ações e diálogos. Estrutura clássica em 3 atos: apresentação, conflito e resolução.'],
+    ['Plano e enquadramento', 'Plano geral mostra o ambiente; plano médio, da cintura para cima; close, o rosto.']
+  ],
+  'Teatro': [
+    ['Origem do teatro', 'Grécia Antiga, em festivais em honra a Dionísio. Gêneros: tragédia e comédia.'],
+    ['Shakespeare', 'Dramaturgo inglês: Romeu e Julieta, Hamlet, Macbeth, Otelo.'],
+    ['Teatro brasileiro', 'Nomes importantes: Nelson Rodrigues, Ariano Suassuna (Auto da Compadecida), Martins Pena.'],
+    ['Termos de palco', 'Proscênio (frente do palco), coxia (bastidores laterais), ribalta (luzes da frente).'],
+    ['Improviso', 'Técnica em que a cena é criada na hora, sem texto decorado.']
+  ],
+  'Conhecimentos gerais': [
+    ['Velocidade da luz', 'Cerca de 300.000 km por segundo.'],
+    ['Maior animal', 'A baleia‑azul, que pode passar de 30 metros.'],
+    ['Ossos do corpo humano', 'Um adulto tem 206 ossos.'],
+    ['Idiomas mais falados', 'Inglês, mandarim, hindi e espanhol estão entre os mais falados do mundo.'],
+    ['Ano bissexto', 'Tem 366 dias (29 de fevereiro). Acontece a cada 4 anos, com exceções nos anos centenários.']
+  ]
+};
+</script>
+<script>/* Gerador de Ideias — "Regras Aqui": histórias curtas (1 a 3 min) com regras absurdas.
+   Combina peças diferentes e evita repetir as últimas regras usadas. */
+const Ideas = (() => {
+  const rules = [
+    ['ninguém pode falar a palavra SIM', 'falar SIM'],
+    ['é proibido sorrir depois das 18h', 'sorrir à noite'],
+    ['todo mundo precisa andar de costas às terças', 'andar de frente numa terça'],
+    ['quem espirra vira prefeito por um dia', 'espirrar'],
+    ['é crime ter a mesma cor de roupa que o vizinho', 'combinar a roupa com o vizinho'],
+    ['as pessoas só podem falar cantando', 'falar normalmente'],
+    ['cada pessoa só pode dizer 100 palavras por dia', 'passar das 100 palavras'],
+    ['é proibido dormir em camas', 'dormir numa cama'],
+    ['quem mente fica com o cabelo azul na hora', 'mentir'],
+    ['ninguém pode chegar atrasado nem um segundo', 'se atrasar'],
+    ['todo aniversário precisa ser comemorado em silêncio absoluto', 'fazer barulho em aniversário'],
+    ['é proibido dizer o próprio nome', 'dizer o próprio nome'],
+    ['a moeda oficial é elogio sincero', 'elogiar sem sinceridade'],
+    ['ninguém pode olhar para o céu', 'olhar para cima'],
+    ['todo mundo troca de casa por sorteio toda semana', 'se recusar a mudar'],
+    ['quem perde no par ou ímpar tem que obedecer o vencedor por uma hora', 'desobedecer depois de perder'],
+    ['é proibido ter medo', 'demonstrar medo'],
+    ['o relógio da praça decide quem pode falar', 'falar fora do seu horário'],
+    ['os gatos são os juízes da cidade', 'desrespeitar um gato'],
+    ['é proibido ficar triste em público', 'chorar na rua'],
+    ['todo mundo precisa usar o sapato trocado', 'usar o sapato certo'],
+    ['as crianças mandam e os adultos obedecem', 'um adulto dar ordem'],
+    ['quem bocejar tem que contar um segredo', 'bocejar'],
+    ['é proibido usar a cor vermelha', 'vestir vermelho'],
+    ['ninguém pode dizer "tchau"', 'se despedir'],
+    ['todo pedido de desculpa custa um dente de ouro', 'pedir desculpa'],
+    ['as pessoas envelhecem ao contrário', 'ficar mais velho'],
+    ['quem ganha uma discussão perde a voz por um dia', 'ganhar uma discussão'],
+    ['é proibido guardar segredos', 'esconder algo'],
+    ['o último a acordar vira o vilão oficial do dia', 'acordar por último'],
+    ['quem tropeça precisa pedir desculpas ao chão em voz alta', 'tropeçar calado'],
+    ['é proibido terminar uma frase', 'terminar uma frase'],
+    ['todo mundo tem que falar a verdade às sextas-feiras', 'mentir numa sexta'],
+    ['quem ri primeiro paga a conta de todo mundo', 'rir primeiro'],
+    ['é proibido correr, nem em emergência', 'correr'],
+    ['cada morador só pode usar uma cor de roupa a vida inteira', 'trocar de cor'],
+    ['o celular só funciona se você estiver pulando', 'usar o celular parado'],
+    ['ninguém pode ter mais amigos que o prefeito', 'fazer um amigo novo'],
+    ['é proibido chamar alguém pelo nome, só por apelido', 'chamar alguém pelo nome'],
+    ['quem perde algo precisa morar no lugar onde perdeu', 'perder um objeto'],
+    ['os relógios andam ao contrário e quem chega cedo é punido', 'chegar cedo'],
+    ['toda comida precisa ser comida de olhos fechados', 'abrir o olho comendo'],
+    ['quem fala alto vira estátua por uma hora', 'gritar'],
+    ['o dinheiro perde valor se você contar pra alguém quanto tem', 'falar quanto ganha'],
+    ['é proibido ter sonhos à noite', 'sonhar'],
+    ['quem completa 18 anos precisa escolher uma palavra para nunca mais falar', 'falar a palavra escolhida'],
+    ['os idosos são obrigados a ir para a escola e as crianças a trabalhar', 'trocar de papel'],
+    ['é proibido dizer "eu te amo" mais de uma vez na vida', 'repetir eu te amo'],
+    ['toda mentira contada vira realidade no dia seguinte', 'mentir sem pensar'],
+    ['ninguém pode olhar no espelho', 'se olhar no espelho'],
+    ['quem perde no jogo da escola perde também o próprio nome', 'perder o jogo'],
+    ['as portas só abrem com um elogio', 'abrir porta sem elogiar'],
+    ['é proibido ficar sozinho', 'ficar sozinho'],
+    ['a cidade inteira dorme de dia e vive à noite', 'sair de dia'],
+    ['quem não responde uma mensagem em 1 minuto é multado', 'demorar pra responder'],
+    ['é proibido assobiar porque acorda algo embaixo da cidade', 'assobiar'],
+    ['cada casa só pode ter um sapato por pessoa', 'ter dois pares'],
+    ['quem ganha na loteria precisa dar tudo pro vizinho', 'ganhar na loteria'],
+    ['é proibido falar com estranhos, e todo mundo é estranho', 'puxar conversa']
+  ];
+  const heroes = ['um entregador novato', 'uma senhora de 80 anos muito teimosa', 'um menino de 9 anos curioso', 'uma turista desavisada', 'o padeiro mais honesto da cidade', 'uma policial recém-chegada', 'um influenciador desesperado por seguidores', 'um professor rabugento', 'uma noiva no dia do casamento', 'um gêmeo que vive sendo confundido', 'o novo prefeito', 'uma médica de plantão', 'um cachorro que entende tudo', 'um mágico fracassado', 'uma adolescente rebelde', 'um youtuber que filma tudo', 'um vendedor de picolé', 'uma avó que não sabe da regra', 'um gari que vê tudo', 'um casal recém-mudado', 'um aluno que sempre tira zero', 'um motorista de ônibus', 'uma cantora que não pode cantar', 'um ladrão arrependido', 'um robô de entrega'];
+  const problems = ['precisa responder uma pergunta sem poder quebrar a regra', 'quebra a regra sem querer na frente de todo mundo', 'descobre que vai ser julgado amanhã', 'precisa salvar alguém e a única saída é quebrar a regra', 'percebe que só ele não conhece a regra', 'é desafiado em público a provar que segue a regra', 'tem 24 horas para mudar a regra ou ser expulso', 'descobre uma brecha na regra que ninguém percebeu', 'é o único que pode quebrar a regra sem punição — e ninguém sabe por quê', 'tem que esconder um amigo que quebrou a regra', 'precisa vencer um concurso que exige quebrar a regra', 'acorda e percebe que a regra mudou só pra ele'];
+  const twists = ['o criador da regra é a pessoa que mais a quebra em segredo', 'a regra foi criada por causa de um acidente com o próprio protagonista no passado', 'todos na cidade quebram a regra quando ninguém está olhando', 'a regra nunca existiu oficialmente — era só um boato', 'quem fiscaliza a regra é uma criança', 'quebrar a regra era o teste para virar líder da cidade', 'a punição na verdade é um prêmio disfarçado', 'a cidade inteira estava sendo filmada como reality show', 'o protagonista é quem criou a regra e perdeu a memória', 'a regra protegia a cidade de algo muito pior', 'o castigo nunca foi aplicado em ninguém — todos fingiam', 'quem denunciou o protagonista foi ele mesmo, sonâmbulo', 'a regra era um código para uma fuga em massa'];
+  const endings = ['A regra muda, mas uma nova regra ainda mais absurda aparece na última cena.', 'O protagonista vira o novo guardião da regra.', 'Todos quebram a regra juntos e nada acontece — ou será que acontece?', 'O protagonista vai embora e, na cidade vizinha, a regra é exatamente o oposto.', 'O público descobre que o narrador era o vilão o tempo todo.', 'A cidade cancela todas as regras, menos uma.', 'Corte seco: o espectador percebe que está na cidade também.', 'O protagonista quebra a regra de propósito e vira herói.', 'Tudo recomeça no dia seguinte, mas agora com o protagonista fiscalizando.', 'A última fala revela a regra da próxima cidade (gancho para a parte 2).'];
+  const hooks = ['Imagina morar numa cidade onde %R.', 'Nessa cidade, %R. E hoje alguém vai quebrar essa regra.', 'Se você entrasse nessa cidade, teria 10 segundos pra descobrir que %R.', 'Nessa cidade, %R. Parece fácil, até você tentar.', 'Nessa cidade, %R. E quem quebrou primeiro foi a pessoa que menos devia.', 'Ninguém te avisa, mas nessa cidade %R.', 'Essa é a cidade mais estranha do mundo: %R.'];
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  function generate() {
+    const recent = Store.get('ideas.recent', []);
+    let i, tries = 0;
+    do { i = Math.floor(Math.random() * rules.length); } while (recent.includes(i) && tries++ < 50);
+    Store.set('ideas.recent', [i, ...recent].slice(0, 15));
+    const [rule, breakAct] = rules[i], hero = pick(heroes), prob = pick(problems), tw = pick(twists), end = pick(endings);
+    const dur = pick(['1 min', '1 min 30 s', '2 min', '2 min 30 s', '3 min']);
+    const title = 'Nessa cidade, ' + rule;
+    return {
+      title, dur,
+      text:
+`🎬 ${title.toUpperCase()}
+Duração sugerida: ${dur}
+
+1. GANCHO (0–5 s)
+${pick(hooks).replace('%R', rule)}
+
+2. A REGRA
+Mostre a cidade funcionando com a regra: placas, pessoas se policiando, o castigo para quem for pego por ${breakAct}.
+
+3. PERSONAGEM PRINCIPAL
+${hero[0].toUpperCase() + hero.slice(1)}.
+
+4. PROBLEMA
+O personagem ${prob}.
+
+5. DESENVOLVIMENTO
+Tensão crescente: tentativas de escapar, quase ser pego por ${breakAct}, plateia de moradores julgando.
+
+6. REVIRAVOLTA
+Descobre-se que ${tw}.
+
+7. FINAL SURPREENDENTE
+${end}
+
+💬 CTA: "Você sobreviveria nessa cidade? Comenta aí."`
+    };
+  }
+  return { generate };
+})();
+</script>
+<script>/* Fotos no chat: leitura, redução para envio à IA e melhoria de qualidade SEM alterar o conteúdo
+   (só ajustes globais: níveis automáticos, contraste suave, cor e nitidez; dobra a resolução de fotos pequenas). */
+const Photo = {
+  load(file) { return new Promise((ok, fail) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => ok(im); im.onerror = () => fail(new Error('Não consegui abrir a imagem.')); im.src = u; }); },
+  /* Versão para a IA analisar: no máximo 1568 px, JPEG. Retorna base64 sem prefixo. */
+  forAI(img) {
+    const k = Math.min(1, 1568 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.88).split(',')[1];
+  },
+  enhance(img) {
+    const up = Math.max(img.width, img.height) < 1600 ? 2 : 1;
+    const c = document.createElement('canvas'); c.width = img.width * up; c.height = img.height * up;
+    const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height);
+    const id = x.getImageData(0, 0, c.width, c.height), d = id.data, n = d.length;
+    // 1) Níveis automáticos por canal (corta 0,5% de cada ponta) — corrige foto apagada/escura
+    const hist = [new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)];
+    for (let i = 0; i < n; i += 4) { hist[0][d[i]]++; hist[1][d[i + 1]]++; hist[2][d[i + 2]]++; }
+    const px = n / 4, cut = px * 0.005, lo = [], hi = [];
+    for (let ch = 0; ch < 3; ch++) { let s = 0, a = 0; while (a < 255 && (s += hist[ch][a]) < cut) a++; s = 0; let b = 255; while (b > 0 && (s += hist[ch][b]) < cut) b--; lo[ch] = a; hi[ch] = Math.max(b, a + 1); }
+    // usa a média dos canais para não mudar o equilíbrio de cor da foto
+    const L = (lo[0] + lo[1] + lo[2]) / 3, H = (hi[0] + hi[1] + hi[2]) / 3, lut = new Uint8ClampedArray(256);
+    for (let v = 0; v < 256; v++) { let t = (v - L) / (H - L); t = Math.min(1, Math.max(0, t)); lut[v] = t * 255; }
+    for (let i = 0; i < n; i += 4) {
+      let r = lut[d[i]], g = lut[d[i + 1]], b = lut[d[i + 2]];
+      const m = (r + g + b) / 3; r = m + (r - m) * 1.08; g = m + (g - m) * 1.08; b = m + (b - m) * 1.08; // cor +8%
+      d[i] = r; d[i + 1] = g; d[i + 2] = b;
+    }
+    // 2) Nitidez (unsharp mask 3x3 leve)
+    const w = c.width, h = c.height, base = new Uint8ClampedArray(d), amt = up > 1 ? 0.55 : 0.35;
+    for (let y = 1; y < h - 1; y++) for (let xx = 1; xx < w - 1; xx++) {
+      const i = (y * w + xx) * 4;
+      for (let ch = 0; ch < 3; ch++) {
+        const blur = (base[i - 4 + ch] + base[i + 4 + ch] + base[i - w * 4 + ch] + base[i + w * 4 + ch] + base[i + ch] * 4) / 8;
+        d[i + ch] = base[i + ch] + (base[i + ch] - blur) * amt * 2;
+      }
+    }
+    x.putImageData(id, 0, 0);
+    return c.toDataURL('image/jpeg', 0.95);
+  }
+};
+</script>
+<script>/* Cérebro do Max: comandos locais + habilidades ensinadas + IA (Claude, ChatGPT ou Gemini) com ações no celular. */
+const KNOWN_APPS = {
+  whatsapp: 'com.whatsapp', 'whatsapp business': 'com.whatsapp.w4b', zap: 'com.whatsapp', youtube: 'com.google.android.youtube', instagram: 'com.instagram.android', insta: 'com.instagram.android',
+  tiktok: 'com.zhiliaoapp.musically', 'tik tok': 'com.zhiliaoapp.musically', chrome: 'com.android.chrome', navegador: 'com.android.chrome', configuracoes: 'android.settings.SETTINGS',
+  configuracao: 'android.settings.SETTINGS', ajustes: 'android.settings.SETTINGS', galeria: 'intent:gallery', fotos: 'intent:gallery', camera: 'intent:camera',
+  calculadora: 'intent:calculator', telefone: 'intent:dialer', discador: 'intent:dialer', chatgpt: 'com.openai.chatgpt', gemini: 'com.google.android.apps.bard',
+  claude: 'com.anthropic.claude', spotify: 'com.spotify.music', gmail: 'com.google.android.gm', maps: 'com.google.android.apps.maps', 'google maps': 'com.google.android.apps.maps',
+  facebook: 'com.facebook.katana', messenger: 'com.facebook.orca', telegram: 'org.telegram.messenger', netflix: 'com.netflix.mediaclient', capcut: 'com.lemon.lvoverseas', 'play store': 'com.android.vending', kwai: 'com.kwai.video'
+};
+const AI_DEFAULT_MODEL = { claude: 'claude-sonnet-5-5', chatgpt: 'gpt-4o-mini', gemini: 'gemini-2.5-flash' };
+const AI_NAMES = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini' };
+
+/* ----- Habilidades ensinadas pelo usuário ----- */
+const Skills = {
+  all() { return Store.get('skills', []); },
+  save(l) { Store.set('skills', l); },
+  add(gatilho, tipo, valor) { const l = Skills.all(); l.unshift({ id: Date.now() + '', gatilho, tipo, valor }); Skills.save(l); },
+  del(id) { Skills.save(Skills.all().filter(s => s.id !== id)); },
+  match(text) { const n = Memory.norm(text); return Skills.all().find(s => { const g = Memory.norm(s.gatilho); return g && (n === g || n.includes(g)); }); },
+  TIPOS: { responder: 'Responder com um texto', abrir_app: 'Abrir aplicativo', abrir_link: 'Abrir link/site', ia: 'Instrução para a IA (ex.: "responda como professor")' }
+};
+
+const AI = {
+  key(p = Settings.aiProvider) { return (Store.get('aiKeys', {}))[p] || ''; },
+  ready() { return !!AI.key() || !!Settings.aiProxyUrl; },
+  model(p = Settings.aiProvider) { return (Settings.aiModels || {})[p] || AI_DEFAULT_MODEL[p]; },
+  system() {
+    const mem = Memory.all().slice(0, 60).map(i => `- ${i.chave}: ${i.valor}`).join('\n') || '(nada salvo ainda)';
+    const sk = Skills.all().map(s => `- Quando o usuário disser "${s.gatilho}": ${s.tipo === 'ia' ? s.valor : Skills.TIPOS[s.tipo] + ' → ' + s.valor}`).join('\n') || '(nenhuma)';
+    return `Você é ${Settings.name}, o assistente pessoal do usuário, rodando no celular Android dele. Fale português do Brasil, de forma natural, direta e útil — como o ChatGPT ou o Claude: explique qualquer assunto, escreva textos, roteiros, legendas, código, faça contas, planeje, dê ideias. Use listas curtas quando ajudar. Seja tão completo e caprichado quanto o Claude: receitas com ingredientes em medidas, modo de preparo passo a passo, tempo, rendimento e dicas; explicações com exemplos; textos prontos para usar. Se o usuário mandar foto, descreva e analise com atenção aos detalhes.
+Agora: ${new Date().toLocaleString('pt-BR', { dateStyle: 'full', timeStyle: 'short' })}.
+O usuário tem um canal de vídeos curtos "Regras Aqui": histórias "Nessa cidade..." com uma regra absurda, gancho forte, reviravolta e final surpreendente (1 a 3 min).
+
+O que você sabe sobre o usuário (Minha Memória):
+${mem}
+
+Habilidades que o usuário te ensinou:
+${sk}
+
+AÇÕES NO CELULAR — você pode executá-las escrevendo o comando sozinho numa linha da resposta:
+[[abrir: nome do app]]   [[ligar_mae]]   [[lembrar: assunto = valor]]   [[lanterna: ligar]] / [[lanterna: desligar]]   [[link: https://endereco]]   [[volume: aumentar]] / [[volume: diminuir]]
+Use só quando o usuário pedir algo que precise disso. Se ele contar algo pessoal importante (nome, gosto, data), salve com [[lembrar: ...]]. Nunca afirme ter feito algo fora dessa lista; se não puder, diga com sinceridade.`;
+  },
+  /* Junta mensagens seguidas do mesmo papel e garante que começa pelo usuário (exigência das APIs). */
+  clean(msgs) {
+    const out = [];
+    for (const m of msgs) { if (!m.content && !m.image) continue; const last = out[out.length - 1]; if (last && last.role === m.role && !m.image && !last.image) last.content += '\n' + m.content; else out.push({ ...m }); }
+    while (out.length && out[0].role !== 'user') out.shift();
+    return out;
+  },
+  async chat(messages, system = AI.system()) {
+    messages = AI.clean(messages);
+    const p = Settings.aiProvider, key = AI.key(p), model = AI.model(p);
+    if (!key) {
+      if (!Settings.aiProxyUrl) throw new Error('nenhuma chave de API configurada');
+      const r = await fetch(Settings.aiProxyUrl.replace(/\/$/, '') + '/chat', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Max-Token': Store.get('aiToken', '') }, body: JSON.stringify({ provider: p, messages }) });
+      if (!r.ok) throw new Error('servidor respondeu ' + r.status); return (await r.json()).reply;
+    }
+    let r, j;
+    const txt = (m) => m.content || 'Analise esta imagem.';
+    if (p === 'claude') {
+      messages = messages.map(m => m.image ? { role: m.role, content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: m.image } }, { type: 'text', text: txt(m) }] } : { role: m.role, content: m.content });
+      r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model, max_tokens: 2000, system, messages }) });
+      j = await r.json(); if (!r.ok) throw new Error(j.error?.message || r.status); return j.content.map(c => c.text || '').join('');
+    }
+    if (p === 'chatgpt') {
+      messages = messages.map(m => m.image ? { role: m.role, content: [{ type: 'text', text: txt(m) }, { type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + m.image } }] } : { role: m.role, content: m.content });
+      r = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'content-type': 'application/json' }, body: JSON.stringify({ model, messages: [{ role: 'system', content: system }, ...messages] }) });
+      j = await r.json(); if (!r.ok) throw new Error(j.error?.message || r.status); return j.choices[0].message.content;
+    }
+    r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: messages.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: m.image ? [{ inline_data: { mime_type: 'image/jpeg', data: m.image } }, { text: txt(m) }] : [{ text: m.content }] })) }) });
+    j = await r.json(); if (!r.ok) throw new Error(j.error?.message || r.status); return (j.candidates?.[0]?.content?.parts || []).map(x => x.text).join('');
+  }
+};
+
+const Brain = {
+  async openAppByName(name) {
+    const n = Memory.norm(name).replace(/^(o|a|os|as|app|aplicativo)\s+/, '').replace(/\s+(pra mim|por favor|ai)$/, '');
+    let pkg = KNOWN_APPS[n];
+    if (!Native.isApp) return `Para abrir o ${name} eu preciso estar instalado como aplicativo Android completo (APK gerado pelo projeto). Nesta versão não consigo abrir outros apps.`;
+    try {
+      if (!pkg) {
+        const apps = await Native.listApps();
+        const hit = apps.find(a => Memory.norm(a.label) === n) || apps.find(a => Memory.norm(a.label).includes(n)) || apps.find(a => n.includes(Memory.norm(a.label)) && a.label.length > 2);
+        if (hit) pkg = hit.pkg;
+      }
+      if (!pkg) return `Não encontrei o aplicativo "${name}" instalado.`;
+      await Native.openApp(pkg); Store.log('Abriu ' + name); return `Abrindo ${name}.`;
+    } catch (e) { return /not_installed/.test(e.message) ? `O ${name} não está instalado neste celular.` : 'Não consegui abrir: ' + e.message; }
+  },
+  calc(expr) {
+    const e = expr.toLowerCase().replace(/x|×/g, '*').replace(/÷/g, '/').replace(/,/g, '.').replace(/mais/g, '+').replace(/menos/g, '-').replace(/vezes/g, '*').replace(/dividido por/g, '/');
+    if (!/^[\d\s+\-*/().%]+$/.test(e)) return null;
+    try { const r = Function('"use strict";return (' + e + ')')(); return Number.isFinite(r) ? +r.toFixed(8) : null; } catch { return null; }
+  },
+  searchLibrary(q) {
+    const n = Memory.norm(q); if (n.length < 3) return null;
+    for (const [cat, items] of Object.entries(LIBRARY))
+      for (const [t, a] of items) if (Memory.norm(t) === n || (n.length > 4 && Memory.norm(t).includes(n)))
+        return cat === 'Capitais do mundo' ? `A capital de ${t} é ${a}.` : `${t}: ${a}`;
+    return null;
+  },
+  /* Executa os [[comandos]] que a IA colocou na resposta e devolve o texto limpo. */
+  async runActions(text) {
+    const done = [];
+    for (const [, cmd, arg = ''] of [...text.matchAll(/\[\[\s*(\w+)\s*(?::\s*([^\]]*))?\]\]/g)]) {
+      const a = arg.trim(), c = cmd.toLowerCase();
+      try {
+        if (c === 'abrir') done.push(await Brain.openAppByName(a));
+        else if (c === 'ligar_mae') { await Native.dial(Settings.momNumber); done.push('📞 Discador aberto com o número da sua mãe.'); }
+        else if (c === 'lembrar') { const [k, ...v] = a.split('='); if (v.length) { Memory.put('preferência', k.trim(), v.join('=').trim()); done.push('🧠 Salvo na memória.'); } }
+        else if (c === 'lanterna') { await Native.torch(/lig|on/.test(a)); done.push('🔦 Lanterna ' + (/lig|on/.test(a) ? 'ligada.' : 'desligada.')); }
+        else if (c === 'volume') { await Native.volume(/aum|up/.test(a) ? 'up' : 'down'); done.push('🔊 Volume ajustado.'); }
+        else if (c === 'link') { await Native.openUrl(a); done.push('🌐 Abrindo link.'); }
+      } catch (e) { done.push('⚠️ ' + e.message); }
+    }
+    const clean = text.replace(/\[\[[^\]]*\]\]/g, '').replace(/\n{3,}/g, '\n\n').trim();
+    return [clean, ...done].filter(Boolean).join('\n');
+  },
+  async runSkill(s) {
+    if (s.tipo === 'responder') return s.valor;
+    if (s.tipo === 'abrir_app') return Brain.openAppByName(s.valor);
+    if (s.tipo === 'abrir_link') { await Native.openUrl(s.valor); return 'Abrindo ' + s.valor; }
+    return null; // tipo 'ia': a instrução já vai no prompt da IA
+  },
+  /* Comandos que sempre rodam localmente (rápidos e sem internet). Retorna null se não for comando. */
+  async local(text) {
+    const t = Memory.norm(text); let m;
+    if ((m = text.match(/^(?:aprend[ae]|aprender|ensinar?)[:,]?\s*quando eu (?:disser|falar)\s+["“']?(.+?)["”']?\s*,?\s+(?:voce\s+|você\s+)?(responda|responde|diga|diz|fale|abra|abre|abrir)\s+(.+)$/i))) {
+      const abrir = /^abr/i.test(m[2]), link = /^https?:\/\//i.test(m[3].trim());
+      Skills.add(m[1], abrir ? (link ? 'abrir_link' : 'abrir_app') : 'responder', m[3].replace(/[.!]$/, '').replace(/^(o|a)\s+/i, ''));
+      return `Aprendi! Quando você disser "${m[1]}", vou ${abrir ? 'abrir ' + m[3] : 'responder isso'}. Veja em Habilidades.`;
+    }
+    const sk = Skills.match(text); if (sk && sk.tipo !== 'ia') return Brain.runSkill(sk);
+    if (/(ligar?|liga|chama) (para|pra) (a )?(minha )?mae/.test(t)) { if (!Settings.momNumber) return 'Ainda não sei o número da sua mãe. Coloque em Configurações > Número da mãe.'; await Native.dial(Settings.momNumber); Store.log('Discador: mãe'); return 'Abri o discador com o número da sua mãe. Confirme a chamada no Android.'; }
+    if ((m = text.match(/^(?:abr[ae]|abrir|abri|inicia[r]?|entra no|entrar no)\s+(?:o |a |no |na )?(.+?)[.!?]?$/i)) && m[1].split(' ').length <= 4) return Brain.openAppByName(m[1]);
+    if ((m = text.match(/^(?:lembra|lembre|lembre-se|guarda|salva)\s+(?:que\s+)?(?:o\s+|a\s+)?(minha|meu|minhas|meus)\s+(.+?)\s+(?:é|são|e|eh)\s+(.+)$/i))) { Memory.put('preferência', `${m[1]} ${m[2]}`, m[3].replace(/[.!]$/, '')); return 'Informação salva.'; }
+    if ((m = text.match(/^(?:anota|anote|lembrete:?|nota:?)\s+(?:que\s+)?(.+)$/i))) { Memory.put('anotação', m[1].slice(0, 40), m[1]); return 'Anotação salva em Minha Memória.'; }
+    if ((m = text.match(/^(?:qual|quais|quem|como)\s+(?:é|são|e)\s+(?:o\s+|a\s+)?(minha|meu|minhas|meus)\s+(.+?)\??$/i))) {
+      const it = Memory.find(`${m[1]} ${m[2]}`);
+      if (it) return `Você me informou que ${it.chave.replace(/^minhas/i, 'suas').replace(/^meus/i, 'seus').replace(/^minha/i, 'sua').replace(/^meu/i, 'seu')} é ${it.valor}.`;
+      if (!AI.ready()) return `Ainda não sei ${m[1]} ${m[2]}. Diga "Max, lembra que ${m[1]} ${m[2]} é ...".`;
+    }
+    if (/\b(que horas|hora atual|horas sao)\b/.test(t)) return 'Agora são ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + '.';
+    if (/\b(que dia e hoje|data de hoje)\b/.test(t)) return 'Hoje é ' + new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '.';
+    if (/^(como esta a |nivel da )?bateria\b/.test(t)) { try { const b = await Native.battery(); return `Bateria em ${b.level}%${b.charging ? ', carregando' : ''}.`; } catch (e) { return e.message; } }
+    if (/(liga|acende|ativa)r? a? ?lanterna/.test(t)) { try { await Native.torch(true); return 'Lanterna ligada.'; } catch (e) { return e.message; } }
+    if (/(desliga|apaga|desativa)r? a? ?lanterna/.test(t)) { try { await Native.torch(false); return 'Lanterna desligada.'; } catch (e) { return e.message; } }
+    if (/(aumenta|sobe)r? o? ?volume/.test(t)) { try { await Native.volume('up'); return 'Volume aumentado.'; } catch (e) { return e.message; } }
+    if (/(diminui|abaixa)r? o? ?volume/.test(t)) { try { await Native.volume('down'); return 'Volume diminuído.'; } catch (e) { return e.message; } }
+    if ((m = text.match(/^(?:quanto (?:é|e|da|dá)|calcula|calcule)\s+(.+?)\??$/i))) { const r = Brain.calc(m[1]); if (r !== null) return `${m[1]} = ${String(r).replace('.', ',')}`; }
+    return null;
+  },
+  async reply(raw, image) {
+    const text = raw.trim().replace(/^(ei\s+)?max[,!\s]+/i, '');
+    if (image) {
+      if (!AI.ready()) return 'Para eu analisar fotos, conecte uma IA (Claude, ChatGPT ou Gemini) em "Inteligências Artificiais". O botão ✨ Melhorar funciona sem internet.';
+      const hist = Store.get('chat', []).slice(-10, -1).map(m => ({ role: m.who === 'u' ? 'user' : 'assistant', content: m.txt }));
+      try { return await Brain.runActions(await AI.chat([...hist, { role: 'user', content: raw || 'Analise esta foto em detalhes.', image }])); } catch (e) { return 'Não consegui analisar a foto: ' + e.message; }
+    }
+    const loc = await Brain.local(text); if (loc) return loc;
+    if (AI.ready()) {
+      try {
+        const hist = Store.get('chat', []).slice(-16).map(m => ({ role: m.who === 'u' ? 'user' : 'assistant', content: m.txt }));
+        if (!hist.length || hist[hist.length - 1].content !== raw) hist.push({ role: 'user', content: raw });
+        return await Brain.runActions(await AI.chat(hist));
+      } catch (e) { const lib = Brain.searchLibrary(text); return (lib ? lib + '\n\n' : '') + `(Não consegui falar com ${AI_NAMES[Settings.aiProvider]}: ${e.message})`; }
+    }
+    if (/ideia|roteiro/.test(Memory.norm(text))) { const i = Ideas.generate(); Store.set('lastIdea', i); return i.text; }
+    if (/^(oi|ola|bom dia|boa tarde|boa noite|e ai)\b/.test(Memory.norm(text))) return `Olá! Eu sou o ${Settings.name}. Posso abrir apps, ligar para sua mãe, guardar informações e gerar ideias. Para conversar sobre qualquer assunto, coloque sua chave de API em "Inteligências Artificiais".`;
+    const lib = Brain.searchLibrary(text.replace(/^(o que e|o que sao|quem foi|me fala sobre|capital d[aoe]s?)\s+/i, ''));
+    return lib || 'Sem uma IA conectada eu só entendo comandos e a biblioteca offline. Vá em "Inteligências Artificiais" e cole sua chave de API para eu conversar sobre qualquer coisa.';
+  }
+};
+</script>
+<script>/* App Max: navegação, telas e integração das funções. */
+const $ = (s, el = document) => el.querySelector(s);
+const view = $('#view');
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, ms); }
+
+const SCREENS = [
+  ['chat', '💬', 'Conversa', 'Fale, digite ou mande foto'], ['ai', '✨', 'Inteligências Artificiais', 'ChatGPT, Gemini, Claude'],
+  ['apps', '📱', 'Aplicativos', 'Abrir apps instalados'], ['memory', '🧠', 'Minha Memória', 'Informações e lembretes'],
+  ['library', '📚', 'Biblioteca Offline', 'Consulta sem internet'], ['tools', '🛠️', 'Ferramentas', 'Bateria, lanterna, calculadora'],
+  ['camera', '📷', 'Câmera e Galeria', 'Fotos e vídeos'], ['pc', '💻', 'Meu Computador', 'Conexão com Windows'],
+  ['ideas', '🎬', 'Gerador de Ideias', 'Regras Aqui'], ['skills', '🧩', 'Habilidades', 'Ensine coisas novas ao Max'], ['settings', '⚙️', 'Configurações', 'Voz, mascote, dados']
+];
+const routes = {};
+function go(name, push = true) {
+  const r = routes[name] || routes.home;
+  $('#title').textContent = name === 'home' ? Settings.name : (SCREENS.find(s => s[0] === name) || [])[2];
+  $('#backBtn').hidden = name === 'home';
+  $('#backBtn').textContent = name === 'chat' ? '☰' : '‹';
+  document.body.dataset.screen = name;
+  view.innerHTML = ''; r(); window.scrollTo(0, 0);
+  if (push) history.pushState({ name }, '', '#' + name);
+}
+window.onpopstate = (e) => go((e.state && e.state.name) || 'home', false);
+$('#backBtn').onclick = () => document.body.dataset.screen === 'chat' ? go('home') : history.back();
+
+/* ---------- TELA INICIAL ---------- */
+routes.home = () => {
+  const h = new Date().getHours(), saud = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+  view.innerHTML = `<div class="hero"><div class="mascot-slot" id="heroM"></div><div><b style="font-size:18px">${saud}!</b><div class="muted">Sou o ${esc(Settings.name)}. Toque num cartão ou fale comigo.</div></div></div>
+  <div class="grid">${SCREENS.map(s => `<div class="card" data-go="${s[0]}"><div class="ic">${s[1]}</div><b>${s[2]}</b><small>${s[3]}</small></div>`).join('')}</div>`;
+  Mascot.mount($('#heroM'));
+  view.querySelectorAll('[data-go]').forEach(c => c.onclick = () => go(c.dataset.go));
+};
+
+/* ---------- CONVERSA ---------- */
+let speaking = false;
+async function maxSay(txt) {
+  if (!Settings.speakReplies) return;
+  Mascot.mood('talk'); speaking = true;
+  try { await Native.speak(txt.slice(0, 600), { rate: Settings.voiceRate, volume: Settings.voiceVol }); } catch {}
+  setTimeout(() => { speaking = false; Mascot.mood('look'); }, Math.min(8000, 400 + txt.length * 55));
+}
+async function handleUser(text, logEl, mini, image, thumb) {
+  if (!text.trim() && !image) return;
+  const hist = Store.get('chat', []);
+  hist.push({ who: 'u', txt: (image ? '[foto] ' : '') + text, t: Date.now() });
+  const um = addMsg(logEl, 'u', text);
+  if (thumb) { const im = new Image(); im.src = thumb; im.className = 'thumb'; um.prepend(im); }
+  const thinking = addMsg(logEl, 'm', 'Pensando'); thinking.classList.add('thinking'); Mascot.mood('think');
+  Store.set('chat', hist.slice(-300));
+  let ans; try { ans = await Brain.reply(text, image); } catch (e) { ans = 'Erro: ' + e.message; }
+  thinking.classList.remove('thinking'); setMsg(thinking, ans);
+  hist.push({ who: 'm', txt: ans, t: Date.now() }); Store.set('chat', hist.slice(-300));
+  Mascot.mood('happy', 1200); maxSay(ans);
+  if (!mini) window.scrollTo(0, document.body.scrollHeight);
+}
+function md(t) { return esc(t).replace(/```([\s\S]*?)```/g, '<pre class="pre">$1</pre>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^#+\s*(.+)$/gm, '<b>$1</b>').replace(/^[-*]\s+/gm, '• '); }
+function setMsg(d, txt) { d.dataset.raw = txt; if (d.classList.contains('m')) { d.innerHTML = md(txt) + '<button class="copy" title="Copiar">⧉</button>'; d.querySelector('.copy').onclick = () => copyText(txt); } else d.textContent = txt; }
+function addMsg(el, who, txt) { const d = document.createElement('div'); d.className = 'msg ' + who; setMsg(d, txt); el.appendChild(d); el.scrollTop = el.scrollHeight; return d; }
+async function copyText(t) { try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast('Copiado.'); }
+async function listenInto(input, statusEl, btn) {
+  btn && btn.classList.add('on'); statusEl && (statusEl.textContent = 'Ouvindo...'); Mascot.mood('attn');
+  try { const txt = await Native.listen(); input.value = txt; return txt; }
+  catch (e) { toast(e.message); return ''; }
+  finally { btn && btn.classList.remove('on'); statusEl && (statusEl.textContent = ''); Mascot.mood('look'); }
+}
+routes.chat = () => {
+  const mini = document.body.classList.contains('mini');
+  view.innerHTML = `<div class="btns" style="margin-bottom:10px">${mini ? '<button class="sec" id="cls">✕ Fechar</button><button class="sec" id="full">Abrir app</button>' : ''}<button class="sec" id="clr">Nova conversa</button><span class="tag ${AI.ready() ? 'ok' : ''}" style="align-self:center">${AI.ready() ? AI_NAMES[Settings.aiProvider] : 'Offline'}</span><button class="sec" id="mute">${Settings.speakReplies ? '🔊 Voz ligada' : '🔇 Voz desligada'}</button></div>
+  <div class="chat-log" id="log"></div>
+  <div class="chat-bar"><div class="status" id="st"></div><div class="composer">
+    <div id="att" class="att-prev" hidden></div>
+    <textarea id="in" rows="1" placeholder="Pergunte qualquer coisa ao ${esc(Settings.name)}..." autocomplete="off"></textarea>
+    <div class="row"><label class="icon-btn plus" title="Anexar foto">＋<input type="file" accept="image/*" id="img" hidden></label><span style="flex:1"></span>
+    <button type="button" class="icon-btn mic" id="mic" aria-label="Microfone">🎤</button><button class="icon-btn send" id="send" aria-label="Enviar">↑</button></div></div></div>`;
+  const log = $('#log');
+  const hist = Store.get('chat', []);
+  if (mini) { $('#cls').onclick = () => Native.closeMini(); $('#full').onclick = () => Native.openApp('com.max.assistente').catch(() => {}); }
+  if (!hist.length) addMsg(log, 'm', AI.ready() ? `Oi! Pode perguntar qualquer coisa, pedir textos, roteiros, contas... ou mandar eu abrir apps e ligar para sua mãe.` : `Olá! Experimente: "abre o WhatsApp", "ligar para minha mãe", "lembra que minha cor preferida é azul". Para conversar sobre qualquer assunto, conecte uma IA em "Inteligências Artificiais".`);
+  hist.forEach(m => addMsg(log, m.who, m.txt));
+  window.scrollTo(0, document.body.scrollHeight);
+  let pic = null; // { img, b64, url }
+  const inp = $('#in'), grow = () => { inp.style.height = 'auto'; inp.style.height = Math.min(160, inp.scrollHeight) + 'px'; };
+  inp.oninput = grow;
+  const send = () => { const v = inp.value; if (!v.trim() && !pic) return; inp.value = ''; grow(); const p = pic; pic = null; $('#att').hidden = true; handleUser(v, log, mini, p && p.b64, p && p.url); };
+  $('#send').onclick = send;
+  inp.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !('ontouchstart' in window)) { e.preventDefault(); send(); } };
+  $('#img').onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      const img = await Photo.load(f); pic = { img, b64: Photo.forAI(img), url: img.src, name: f.name };
+      $('#att').hidden = false;
+      $('#att').innerHTML = `<img src="${pic.url}" alt=""><button class="sec" id="enh">✨ Melhorar</button><button class="sec" id="rmv">✕</button>`;
+      $('#rmv').onclick = () => { pic = null; $('#att').hidden = true; };
+      $('#enh').onclick = () => {
+        $('#enh').textContent = 'Melhorando...'; $('#enh').disabled = true;
+        setTimeout(() => {
+          const out = Photo.enhance(pic.img);
+          const d = addMsg(log, 'm', 'Foto melhorada (nitidez, luz e cor ajustadas; nada do conteúdo foi alterado). Toque para salvar:');
+          d.insertAdjacentHTML('beforeend', `<img class="thumb big" src="${out}" alt=""><a class="btn" style="display:inline-block;margin-top:6px;text-decoration:none" download="max-melhorada-${Date.now()}.jpg" href="${out}">⬇ Salvar foto</a>`);
+          Store.log('Foto melhorada'); pic = null; $('#att').hidden = true; window.scrollTo(0, document.body.scrollHeight);
+        }, 30);
+      };
+    } catch (err) { toast(err.message); }
+  };
+  $('#mic').onclick = async () => { const t = await listenInto(inp, $('#st'), $('#mic')); if (t) { inp.value = ''; handleUser(t, log, mini, pic && pic.b64, pic && pic.url); pic = null; $('#att').hidden = true; } };
+  $('#clr').onclick = () => { if (confirm('Começar nova conversa? A atual será apagada.')) { Store.set('chat', []); go('chat', false); } };
+  $('#mute').onclick = () => { Settings.speakReplies = !Settings.speakReplies; saveSettings(); if (!Settings.speakReplies) Native.stopSpeak(); go('chat', false); };
+};
+
+/* ---------- INTELIGÊNCIAS ARTIFICIAIS ---------- */
+const AIS = [
+  { id: 'chatgpt', name: 'ChatGPT', ic: '🟢', pkg: 'com.openai.chatgpt', url: 'https://chatgpt.com/' },
+  { id: 'gemini', name: 'Gemini', ic: '🔷', pkg: 'com.google.android.apps.bard', url: 'https://gemini.google.com/' },
+  { id: 'claude', name: 'Claude', ic: '🟠', pkg: 'com.anthropic.claude', url: 'https://claude.ai/' }
+];
+routes.ai = () => {
+  const keys = Store.get('aiKeys', {});
+  view.innerHTML = `<div class="panel"><h3>IA usada no chat do Max</h3><p class="muted">Cole a chave de API da sua conta. Ela fica salva <b>só neste celular</b> e é enviada apenas ao serviço escolhido.</p>
+   <select id="pv">${Object.entries(AI_NAMES).map(([k, n]) => `<option value="${k}" ${Settings.aiProvider === k ? 'selected' : ''}>${n}${keys[k] ? ' ✔' : ''}</option>`).join('')}</select><div style="height:8px"></div>
+   <input id="ky" type="password" placeholder="Chave de API" autocomplete="off"><div style="height:8px"></div>
+   <input id="md" placeholder="Modelo"><div class="muted" id="hl" style="margin-top:6px"></div>
+   <div class="btns"><button id="sv">Salvar</button><button class="sec" id="ts">Testar</button><button class="danger" id="rm">Remover chave</button></div><div class="muted" id="res" style="margin-top:6px"></div></div>` +
+  AIS.map(a => `<div class="panel"><div class="list-item" style="border:0;padding:0"><b>${a.ic} ${a.name}</b><span class="tag ${keys[a.id] ? 'ok' : ''}">${keys[a.id] ? 'Chave salva' : 'Sem chave'}</span></div>
+    <div class="btns"><button data-app="${a.id}">Abrir app oficial</button><button class="sec" data-web="${a.id}">Abrir site</button><button class="sec" data-key="${a.id}">Criar chave de API</button></div></div>`).join('') +
+  `<details><summary>Avançado: servidor próprio (proxy)</summary><p class="muted">Opcional, se preferir deixar as chaves num servidor seu (pasta ai-proxy/).</p>
+   <input id="px" placeholder="https://seu-servidor" value="${esc(Settings.aiProxyUrl)}"><div style="height:8px"></div><input id="tk" type="password" placeholder="MAX_APP_TOKEN" value="${esc(Store.get('aiToken', ''))}"><div class="btns"><button class="sec" id="spx">Salvar servidor</button></div></details>`;
+  const HELP = { claude: 'console.anthropic.com → API Keys (a API é cobrada à parte da assinatura do Claude).', chatgpt: 'platform.openai.com → API keys (cobrada à parte do ChatGPT Plus).', gemini: 'aistudio.google.com → Get API key (tem cota gratuita).' };
+  const KEYURL = { claude: 'https://console.anthropic.com/settings/keys', chatgpt: 'https://platform.openai.com/api-keys', gemini: 'https://aistudio.google.com/apikey' };
+  const fill = () => { const p = $('#pv').value; $('#ky').value = keys[p] || ''; $('#md').value = AI.model(p); $('#hl').textContent = 'Onde pegar: ' + HELP[p]; };
+  $('#pv').onchange = fill; fill();
+  const save = () => { const p = $('#pv').value; keys[p] = $('#ky').value.trim(); Store.set('aiKeys', keys); Settings.aiProvider = p; Settings.aiModels = { ...(Settings.aiModels || {}), [p]: $('#md').value.trim() || AI_DEFAULT_MODEL[p] }; saveSettings(); };
+  $('#sv').onclick = () => { save(); toast('Salvo. ' + AI_NAMES[Settings.aiProvider] + ' será usado no chat.'); go('ai', false); };
+  $('#rm').onclick = () => { delete keys[$('#pv').value]; Store.set('aiKeys', keys); toast('Chave removida.'); go('ai', false); };
+  $('#ts').onclick = async () => { save(); $('#res').textContent = 'Testando...'; try { const r = await AI.chat([{ role: 'user', content: 'Diga só: Max conectado!' }], 'Responda em português.'); $('#res').textContent = '✔ ' + r; } catch (e) { $('#res').textContent = '✖ ' + e.message; } };
+  const byId = (id) => AIS.find(a => a.id === id);
+  view.querySelectorAll('[data-app]').forEach(b => b.onclick = async () => { const a = byId(b.dataset.app); try { await Native.openApp(a.pkg); } catch { Native.openUrl(a.url); } });
+  view.querySelectorAll('[data-web]').forEach(b => b.onclick = () => Native.openUrl(byId(b.dataset.web).url));
+  view.querySelectorAll('[data-key]').forEach(b => b.onclick = () => Native.openUrl(KEYURL[b.dataset.key]));
+  $('#spx').onclick = () => { Settings.aiProxyUrl = $('#px').value.trim(); Store.set('aiToken', $('#tk').value.trim()); saveSettings(); toast('Servidor salvo.'); };
+};
+
+/* ---------- HABILIDADES ---------- */
+routes.skills = () => {
+  view.innerHTML = `<div class="panel"><h3>Ensinar uma habilidade</h3><p class="muted">Também dá pelo chat: <i>"Max, aprende: quando eu disser bom dia família, responda Bom dia, gente!"</i> ou <i>"...quando eu disser música, abra o Spotify"</i>.</p>
+   <input id="g" placeholder="Quando eu disser... (ex.: modo estudo)"><div style="height:8px"></div>
+   <select id="tp">${Object.entries(Skills.TIPOS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><div style="height:8px"></div>
+   <textarea id="v" placeholder="O que o Max deve fazer / responder"></textarea><div class="btns"><button id="add">Ensinar</button></div></div>
+   <div class="panel"><h3>Habilidades ensinadas</h3><div id="lst"></div></div>
+   <div class="panel"><h3>O que o Max já sabe fazer</h3><div class="muted">• Conversar sobre qualquer assunto, escrever textos, roteiros e código (com IA conectada)<br>• Abrir aplicativos instalados<br>• Ligar para sua mãe (abre o discador)<br>• Guardar e lembrar informações sobre você<br>• Lanterna, volume, bateria, data e hora, contas<br>• Gerar ideias de vídeo para o Regras Aqui<br>• Consultar a biblioteca offline<br>• Conectar com seu PC Windows</div></div>`;
+  const render = () => { $('#lst').innerHTML = Skills.all().map(s => `<div class="list-item"><div><b>"${esc(s.gatilho)}"</b><div class="muted">${esc(Skills.TIPOS[s.tipo])}: ${esc(s.valor)}</div></div><button class="sec" data-d="${s.id}">🗑️</button></div>`).join('') || '<span class="muted">Nenhuma ainda.</span>';
+    $('#lst').querySelectorAll('[data-d]').forEach(b => b.onclick = () => { Skills.del(b.dataset.d); render(); }); };
+  $('#add').onclick = () => { const g = $('#g').value.trim(), v = $('#v').value.trim(); if (!g || !v) return toast('Preencha os dois campos.'); Skills.add(g, $('#tp').value, v); $('#g').value = $('#v').value = ''; toast('Habilidade aprendida!'); render(); };
+  render();
+};
+
+/* ---------- APLICATIVOS ---------- */
+routes.apps = async () => {
+  view.innerHTML = `<input id="q" placeholder="Pesquisar aplicativo..."><div class="panel" style="margin-top:10px" id="lst"><span class="muted">Carregando...</span></div>`;
+  let apps;
+  try { apps = await Native.listApps(); } catch (e) { $('#lst').innerHTML = `<p class="muted">${esc(e.message)}</p><p class="muted">No APK, esta tela lista os apps instalados e abre qualquer um deles.</p>`; return; }
+  apps.sort((a, b) => a.label.localeCompare(b.label));
+  const render = () => { const q = Memory.norm($('#q').value); $('#lst').innerHTML = apps.filter(a => !q || Memory.norm(a.label).includes(q)).map(a => `<div class="list-item"><span>${esc(a.label)}</span><button class="sec" data-p="${esc(a.pkg)}">Abrir</button></div>`).join('') || '<span class="muted">Nada encontrado.</span>'; $('#lst').querySelectorAll('[data-p]').forEach(b => b.onclick = () => Native.openApp(b.dataset.p).then(() => Store.log('Abriu ' + b.dataset.p)).catch(e => toast(e.message))); };
+  $('#q').oninput = render; render();
+};
+
+/* ---------- MINHA MEMÓRIA ---------- */
+routes.memory = () => {
+  view.innerHTML = `<div class="panel"><h3>Nova informação</h3>
+   <select id="tp"><option>preferência</option><option>nome/apelido</option><option>lembrete</option><option>anotação</option></select><div style="height:8px"></div>
+   <input id="k" placeholder="Assunto (ex.: minha cor preferida)"><div style="height:8px"></div><textarea id="v" placeholder="Valor (ex.: azul)"></textarea>
+   <div class="btns"><button id="add">Salvar</button></div></div>
+   <input id="q" placeholder="Pesquisar na memória..."><div class="panel" style="margin-top:10px" id="lst"></div>
+   <div class="btns"><button class="danger" id="wipe">Apagar toda a memória</button></div>`;
+  let editing = null;
+  const render = () => {
+    const q = Memory.norm($('#q').value), l = Memory.all().filter(i => !q || Memory.norm(i.chave + ' ' + i.valor).includes(q));
+    $('#lst').innerHTML = l.map(i => `<div class="list-item"><div><span class="tag">${esc(i.tipo)}</span> <b>${esc(i.chave)}</b><div class="muted">${esc(i.valor)}</div></div><div class="row"><button class="sec" data-e="${i.id}">✏️</button><button class="sec" data-d="${i.id}">🗑️</button></div></div>`).join('') || '<span class="muted">Nada salvo ainda. Você também pode dizer: "Max, lembra que minha cor preferida é azul".</span>';
+    $('#lst').querySelectorAll('[data-d]').forEach(b => b.onclick = () => { if (confirm('Excluir?')) { Memory.del(b.dataset.d); render(); } });
+    $('#lst').querySelectorAll('[data-e]').forEach(b => b.onclick = () => { const i = Memory.all().find(x => x.id === b.dataset.e); editing = i.id; $('#tp').value = i.tipo; $('#k').value = i.chave; $('#v').value = i.valor; $('#add').textContent = 'Atualizar'; window.scrollTo(0, 0); });
+  };
+  $('#add').onclick = () => {
+    const k = $('#k').value.trim(), v = $('#v').value.trim(); if (!k || !v) return toast('Preencha assunto e valor.');
+    if (editing) { const l = Memory.all(), i = l.find(x => x.id === editing); Object.assign(i, { tipo: $('#tp').value, chave: k, valor: v, t: Date.now() }); Memory.save(l); editing = null; $('#add').textContent = 'Salvar'; }
+    else Memory.put($('#tp').value, k, v);
+    $('#k').value = $('#v').value = ''; toast('Informação salva.'); render();
+  };
+  $('#q').oninput = render;
+  $('#wipe').onclick = () => { if (confirm('Apagar toda a memória?')) { Memory.save([]); render(); } };
+  render();
+};
+
+/* ---------- BIBLIOTECA OFFLINE ---------- */
+routes.library = () => {
+  view.innerHTML = `<input id="q" placeholder="Pesquisar em todos os assuntos..."><div id="lst" style="margin-top:10px"></div>`;
+  const render = () => {
+    const q = Memory.norm($('#q').value);
+    $('#lst').innerHTML = Object.entries(LIBRARY).map(([cat, items], ci) => {
+      const f = items.filter(([t, a]) => !q || Memory.norm(t + ' ' + a).includes(q)); if (!f.length) return '';
+      return `<details ${q ? 'open' : ''}><summary>${cat} <span class="tag">${f.length}</span></summary>
+        <input data-c="${ci}" placeholder="Pesquisar em ${cat}..." style="margin:8px 0">
+        <div data-l="${ci}">${f.map(([t, a]) => `<div class="list-item" data-txt="${esc(Memory.norm(t + ' ' + a))}"><div><b>${esc(t)}</b><div class="muted">${esc(a)}</div></div></div>`).join('')}</div></details>`;
+    }).join('') || '<p class="muted">Nada encontrado.</p>';
+    $('#lst').querySelectorAll('[data-c]').forEach(inp => inp.oninput = () => { const s = Memory.norm(inp.value); $(`[data-l="${inp.dataset.c}"]`).querySelectorAll('.list-item').forEach(r => r.style.display = r.dataset.txt.includes(s) ? '' : 'none'); });
+  };
+  $('#q').oninput = render; render();
+};
+
+/* ---------- FERRAMENTAS ---------- */
+routes.tools = () => {
+  view.innerHTML = `<div class="panel"><h3>Data e horário</h3><div id="clk" style="font-size:22px"></div></div>
+  <div class="panel"><h3>Bateria</h3><div id="bat" class="muted">—</div><div class="btns"><button class="sec" id="bb">Atualizar</button></div></div>
+  <div class="panel"><h3>Lanterna</h3><div class="btns"><button id="ton">Ligar</button><button class="sec" id="toff">Desligar</button></div></div>
+  <div class="panel"><h3>Volume do sistema</h3><div class="btns"><button id="vu">＋ Aumentar</button><button class="sec" id="vd">－ Diminuir</button></div></div>
+  <div class="panel"><h3>Calculadora</h3><div class="row"><input id="ce" placeholder="Ex.: (12+8)*3/2" inputmode="decimal"><button id="cb">=</button></div><div id="cr" style="font-size:20px;margin-top:8px"></div></div>
+  <div class="panel"><h3>Câmera e compartilhamento</h3><div class="btns"><button id="cam">Abrir Câmera e Galeria</button></div></div>
+  <div class="panel"><h3>Histórico de atividades</h3><div id="act"></div><div class="btns"><button class="sec" id="ca">Limpar histórico</button></div></div>`;
+  const tick = () => { if (!$('#clk')) return clearInterval(tick.i); $('#clk').textContent = new Date().toLocaleString('pt-BR', { dateStyle: 'full', timeStyle: 'medium' }); };
+  tick(); tick.i = setInterval(tick, 1000);
+  const bat = () => Native.battery().then(b => $('#bat').textContent = `${b.level}%${b.charging ? ' — carregando' : ''}`).catch(e => $('#bat').textContent = e.message);
+  bat(); $('#bb').onclick = bat;
+  const act = (p, msg) => p.then(() => { toast(msg); Store.log(msg); }).catch(e => toast(e.message));
+  $('#ton').onclick = () => act(Native.torch(true), 'Lanterna ligada'); $('#toff').onclick = () => act(Native.torch(false), 'Lanterna desligada');
+  $('#vu').onclick = () => act(Native.volume('up'), 'Volume aumentado'); $('#vd').onclick = () => act(Native.volume('down'), 'Volume diminuído');
+  const calc = () => { const r = Brain.calc($('#ce').value); $('#cr').textContent = r === null ? 'Expressão inválida' : '= ' + String(r).replace('.', ','); };
+  $('#cb').onclick = calc; $('#ce').onkeydown = (e) => e.key === 'Enter' && calc();
+  $('#cam').onclick = () => go('camera');
+  const ra = () => { const a = Store.get('activity', []); $('#act').innerHTML = a.slice(0, 30).map(x => `<div class="list-item"><span>${esc(x.txt)}</span><small class="muted">${new Date(x.t).toLocaleString('pt-BR')}</small></div>`).join('') || '<span class="muted">Sem atividades.</span>'; };
+  $('#ca').onclick = () => { Store.set('activity', []); ra(); }; ra();
+};
+
+/* ---------- CÂMERA E GALERIA ---------- */
+routes.camera = () => {
+  view.innerHTML = `<div class="panel"><h3>Capturar</h3><p class="muted">Usa a câmera do Android (o sistema pede permissão na primeira vez).</p>
+   <div class="btns"><label class="btn">📸 Tirar foto<input hidden type="file" accept="image/*" capture="environment" id="ph"></label>
+   <label class="btn">🎥 Gravar vídeo<input hidden type="file" accept="video/*" capture="environment" id="vi"></label>
+   <label class="btn sec" style="background:var(--p2)">🖼️ Escolher da galeria<input hidden type="file" accept="image/*,video/*" multiple id="ga"></label></div></div>
+   <div class="panel media" id="pv"><span class="muted">Nenhuma mídia selecionada.</span></div>`;
+  let files = [];
+  const show = (e) => {
+    files = [...e.target.files]; if (!files.length) return;
+    $('#pv').innerHTML = files.map((f, i) => { const u = URL.createObjectURL(f); return (f.type.startsWith('video') ? `<video src="${u}" controls></video>` : `<img src="${u}" alt="">`) + `<div class="btns"><button data-s="${i}">Compartilhar</button><a class="btn sec" style="background:var(--p2);text-decoration:none" download="${esc(f.name)}" href="${u}">Salvar</a></div>`; }).join('');
+    Store.log(`Mídia selecionada (${files.length})`);
+    $('#pv').querySelectorAll('[data-s]').forEach(b => b.onclick = async () => {
+      const f = files[+b.dataset.s];
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: 'Max' }); } catch {} }
+      else toast('Compartilhamento de arquivo não suportado neste WebView. Use "Salvar" e compartilhe pela galeria.', 4000);
+    });
+  };
+  ['#ph', '#vi', '#ga'].forEach(s => $(s).onchange = show);
+};
+
+/* ---------- MEU COMPUTADOR ---------- */
+async function pcCall(path, body) {
+  const pc = Store.get('pc', {}); if (!pc.host) throw new Error('Computador não configurado.');
+  const ts = Date.now().toString(), payload = path + ts + (body ? JSON.stringify(body) : '');
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pc.token || ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = [...new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payload)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const r = await fetch(`http://${pc.host}:${pc.port || 8765}${path}`, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', 'X-Max-Ts': ts, 'X-Max-Sig': sig }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(5000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
+}
+routes.pc = () => {
+  const pc = Store.get('pc', {});
+  view.innerHTML = `<div class="panel"><h3>Estado</h3><div class="list-item"><span>Computador</span><b id="nm">${esc(pc.name || '—')}</b></div><div class="list-item"><span>Status</span><span class="tag" id="stt">verificando...</span></div><div class="btns"><button class="sec" id="chk">Verificar agora</button></div></div>
+  <div class="panel"><h3>Pareamento</h3><p class="muted">1) No Windows, rode <code>pc-client/max_pc_server.py</code>. 2) Ele mostra IP e um <b>código de pareamento</b>. 3) Digite abaixo. Celular e PC precisam estar na mesma rede Wi‑Fi.</p>
+   <div class="row"><input id="ip" placeholder="IP do PC (ex.: 192.168.0.10)" value="${esc(pc.host || '')}"><input id="pt" placeholder="Porta" value="${pc.port || 8765}" style="max-width:90px"></div><div style="height:8px"></div>
+   <input id="cd" placeholder="Código de pareamento (6 dígitos)" inputmode="numeric"><div class="btns"><button id="pair">Parear</button><button class="danger" id="unp">Desparear</button></div></div>
+  <div class="panel"><h3>Ações</h3><div class="btns"><button class="sec" data-a="lock">Bloquear tela do PC</button><button class="sec" data-a="notify">Enviar aviso ao PC</button></div></div>
+  <div class="panel"><h3>Histórico de conexão</h3><div id="hs"></div></div>`;
+  const hist = (m) => { const h = Store.get('pcHist', []); if (m) { h.unshift({ t: Date.now(), m }); Store.set('pcHist', h.slice(0, 50)); } $('#hs').innerHTML = h.slice(0, 20).map(x => `<div class="list-item"><span>${esc(x.m)}</span><small class="muted">${new Date(x.t).toLocaleString('pt-BR')}</small></div>`).join('') || '<span class="muted">Sem histórico.</span>'; };
+  const check = async () => { try { const r = await pcCall('/status'); $('#stt').textContent = 'online'; $('#stt').className = 'tag ok'; $('#nm').textContent = r.name; } catch (e) { $('#stt').textContent = 'offline'; $('#stt').className = 'tag'; } };
+  $('#chk').onclick = check; hist(); if (pc.host) check(); else $('#stt').textContent = 'não pareado';
+  $('#pair').onclick = async () => {
+    const host = $('#ip').value.trim(), port = $('#pt').value.trim() || 8765, code = $('#cd').value.trim();
+    try {
+      const r = await fetch(`http://${host}:${port}/pair`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, device: 'Max Android' }), signal: AbortSignal.timeout(6000) });
+      if (!r.ok) throw new Error(r.status === 403 ? 'Código incorreto ou expirado.' : 'HTTP ' + r.status);
+      const j = await r.json(); Store.set('pc', { host, port, token: j.token, name: j.name }); hist('Pareado com ' + j.name); toast('Pareado!'); go('pc', false);
+    } catch (e) { toast('Falha no pareamento: ' + e.message, 4000); hist('Falha no pareamento'); }
+  };
+  $('#unp').onclick = () => { Store.set('pc', {}); hist('Despareado'); go('pc', false); };
+  view.querySelectorAll('[data-a]').forEach(b => b.onclick = async () => {
+    const body = { action: b.dataset.a }; if (body.action === 'notify') { body.text = prompt('Mensagem para o PC:'); if (!body.text) return; }
+    try { await pcCall('/action', body); toast('Enviado.'); hist('Ação: ' + body.action); } catch (e) { toast(e.message); }
+  });
+};
+
+/* ---------- GERADOR DE IDEIAS ---------- */
+routes.ideas = () => {
+  view.innerHTML = `<div class="panel"><div class="pre" id="out"></div><div class="btns"><button id="nw">🎲 Outra ideia</button><button class="sec" id="cp">Copiar roteiro</button><button class="sec" id="sv">Salvar projeto</button></div>
+   <div class="row" style="margin-top:10px"><input id="th" placeholder="Tema opcional (ex.: escola, futebol, terror)"><button id="ai">✨ Gerar com IA</button></div></div>
+  <div class="panel"><h3>Projetos salvos</h3><div id="sl"></div></div>`;
+  let cur = Store.get('lastIdea') || Ideas.generate();
+  const show = () => { $('#out').textContent = cur.text; Store.set('lastIdea', cur); };
+  const list = () => { const s = Store.get('projects', []); $('#sl').innerHTML = s.map((p, i) => `<div class="list-item"><span>${esc(p.title)}</span><div class="row"><button class="sec" data-o="${i}">Ver</button><button class="sec" data-d="${i}">🗑️</button></div></div>`).join('') || '<span class="muted">Nenhum projeto salvo.</span>';
+    $('#sl').querySelectorAll('[data-o]').forEach(b => b.onclick = () => { cur = s[+b.dataset.o]; show(); window.scrollTo(0, 0); });
+    $('#sl').querySelectorAll('[data-d]').forEach(b => b.onclick = () => { s.splice(+b.dataset.d, 1); Store.set('projects', s); list(); }); };
+  $('#nw').onclick = () => { cur = Ideas.generate(); show(); Mascot.mood('happy', 900); };
+  $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(cur.text); toast('Roteiro copiado.'); } catch { const t = document.createElement('textarea'); t.value = cur.text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); toast('Roteiro copiado.'); } };
+  $('#sv').onclick = () => { const s = Store.get('projects', []); s.unshift({ ...cur, t: Date.now() }); Store.set('projects', s); toast('Projeto salvo.'); list(); };
+  $('#ai').onclick = async () => {
+    if (!AI.ready()) return toast('Conecte uma IA em "Inteligências Artificiais" primeiro.');
+    $('#out').textContent = 'Criando roteiro'; $('#out').classList.add('thinking');
+    const prev = Store.get('projects', []).slice(0, 10).map(p => p.title).join('; ');
+    try {
+      const txt = await AI.chat([{ role: 'user', content: `Crie 1 roteiro ORIGINAL e viral para o canal "Regras Aqui" (vídeo vertical de 1 a 3 min). Formato: título "Nessa cidade, ...", depois GANCHO (0-5 s), A REGRA, PERSONAGEM, PROBLEMA, DESENVOLVIMENTO, REVIRAVOLTA, FINAL SURPREENDENTE, NARRAÇÃO COMPLETA e CTA. ${$('#th').value ? 'Tema: ' + $('#th').value + '.' : ''} Não repita estas ideias: ${prev || 'nenhuma'}.` }], 'Você é roteirista de vídeos curtos virais em português do Brasil. Ideias absurdas, criativas, com reviravolta forte e sem repetir clichês.');
+      cur = { title: (txt.match(/Nessa cidade[^\n]*/i) || ['Roteiro com IA'])[0].replace(/[*#]/g, '').slice(0, 90), text: txt.replace(/\*\*/g, '') };
+    } catch (e) { toast('Erro na IA: ' + e.message); }
+    $('#out').classList.remove('thinking'); show();
+  };
+  show(); list();
+};
+
+/* ---------- CONFIGURAÇÕES ---------- */
+routes.settings = () => {
+  const f = (id, label, input) => `<label class="muted" for="${id}">${label}</label>${input}<div style="height:10px"></div>`;
+  const rng = (id, min, max, st, v) => `<input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}" style="padding:0">`;
+  view.innerHTML = `<div class="panel"><h3>Assistente</h3>
+   ${f('nm', 'Nome do assistente', `<input id="nm" value="${esc(Settings.name)}">`)}
+   ${f('lg', 'Idioma', `<select id="lg"><option value="pt-BR">Português (Brasil)</option></select>`)}
+   ${f('mom', 'Número da mãe', `<input id="mom" inputmode="tel" value="${esc(Settings.momNumber)}">`)}</div>
+  <div class="panel"><h3>Voz</h3>
+   ${f('sp', 'Ler respostas em voz alta', `<select id="sp"><option value="1">Sim</option><option value="0">Não</option></select>`)}
+   ${f('vv', 'Volume da voz', rng('vv', 0, 1, .1, Settings.voiceVol))}${f('vr', 'Velocidade da fala', rng('vr', .5, 2, .1, Settings.voiceRate))}
+   <button class="sec" id="tv">Testar voz</button></div>
+  <div class="panel"><h3>Mascote</h3>
+   ${f('ms', 'Tamanho', rng('ms', 36, 96, 2, Settings.mascotSize))}${f('ma', 'Transparência', rng('ma', .3, 1, .05, Settings.mascotAlpha))}${f('mt', 'Posição vertical (%)', rng('mt', 10, 85, 1, Settings.mascotTop))}
+   ${f('mv', 'Mascote no app', `<select id="mv"><option value="1">Mostrar</option><option value="0">Esconder</option></select>`)}
+   ${f('an', 'Animações', `<select id="an"><option value="1">Ativadas</option><option value="0">Desativadas</option></select>`)}
+   ${f('th', 'Tema', `<select id="th"><option>escuro</option></select>`)}</div>
+  <div class="panel"><h3>Mascote sobre outros aplicativos</h3><p class="muted">Requer a permissão "Sobrepor a outros apps". O Max fica na borda direita; arraste para cima/baixo e toque para abrir a conversa.</p>
+   <div class="muted" id="ovs"></div><div class="btns"><button id="ovp">Conceder permissão</button><button id="ovon">Ativar</button><button class="sec" id="ovoff">Desativar</button></div></div>
+  <div class="panel"><h3>Permissões (Xiaomi / Redmi / POCO)</h3><p class="muted">No Xiaomi, libere em <b>Outras permissões</b>: "Exibir janelas pop-up", "Exibir janelas pop-up enquanto em segundo plano" e "Mostrar na tela de bloqueio". Depois ative o <b>Início automático</b> e deixe a bateria em <b>Sem restrições</b>.</p>
+   <div class="btns"><button id="mic">🎤 Permitir microfone</button><button id="xp">Outras permissões (Xiaomi)</button><button class="sec" id="xa">Início automático</button><button class="sec" id="xb">Bateria sem restrições</button></div></div>
+  <div class="panel"><h3>Permissões e dados</h3><div class="btns"><button class="sec" id="perm">Abrir permissões do app</button><button class="sec" id="mem">Gerenciar memória</button><button class="danger" id="wipe">Apagar todos os dados locais</button></div></div>
+  <div class="panel"><h3>Sobre</h3><p class="muted">Max 1.0.0 — assistente pessoal. Dados guardados apenas neste aparelho. ${Native.isApp ? 'Rodando como app Android.' : 'Rodando no navegador (recursos nativos desativados).'}</p></div>`;
+  $('#sp').value = Settings.speakReplies ? '1' : '0'; $('#mv').value = Settings.mascotVisible ? '1' : '0'; $('#an').value = Settings.animations ? '1' : '0';
+  const bind = (id, key, conv = (v) => v) => $('#' + id).onchange = $('#' + id).oninput = () => { Settings[key] = conv($('#' + id).value); saveSettings(); applySettings(); };
+  bind('nm', 'name'); bind('mom', 'momNumber', v => v.replace(/\D/g, '')); bind('sp', 'speakReplies', v => v === '1');
+  bind('vv', 'voiceVol', Number); bind('vr', 'voiceRate', Number); bind('ms', 'mascotSize', Number); bind('ma', 'mascotAlpha', Number); bind('mt', 'mascotTop', Number);
+  bind('mv', 'mascotVisible', v => v === '1'); bind('an', 'animations', v => v === '1');
+  $('#tv').onclick = () => Native.speak(`Olá, eu sou o ${Settings.name}.`, { rate: Settings.voiceRate, volume: Settings.voiceVol });
+  const ovStatus = () => Native.overlayPermission().then(r => $('#ovs').textContent = r.granted ? 'Permissão concedida ✔' : 'Permissão ainda não concedida.').catch(e => $('#ovs').textContent = e.message);
+  ovStatus();
+  $('#ovp').onclick = () => Native.requestOverlay().then(ovStatus).catch(e => toast(e.message));
+  $('#ovon').onclick = () => Native.startOverlay(Settings.mascotSize, Settings.mascotAlpha).then(() => toast('Mascote ativo sobre outros apps.')).catch(e => toast(e.message, 4000));
+  $('#ovoff').onclick = () => Native.stopOverlay().then(() => toast('Mascote flutuante desativado.')).catch(e => toast(e.message));
+  $('#mic').onclick = () => Native.micPermission().then(r => toast(r.granted ? 'Microfone liberado ✔' : 'Microfone negado. Libere nas permissões do app.')).catch(e => toast(e.message));
+  $('#xp').onclick = () => Native.xiaomiPermissions().catch(e => toast(e.message));
+  $('#xa').onclick = () => Native.xiaomiAutostart().catch(e => toast(e.message));
+  $('#xb').onclick = () => Native.batterySettings().catch(e => toast(e.message));
+  $('#perm').onclick = () => Native.openAppSettings().catch(e => toast(e.message));
+  $('#mem').onclick = () => go('memory');
+  $('#wipe').onclick = () => { if (confirm('Apagar TODOS os dados locais do Max (memória, conversas, projetos, configurações)?')) { Store.wipe(); location.reload(); } };
+};
+
+/* ---------- MASCOTE FLUTUANTE INTERNO + MINI CHAT ---------- */
+function applySettings() {
+  const fm = $('#floatMax');
+  fm.style.width = fm.style.height = Settings.mascotSize + 'px';
+  fm.style.opacity = Settings.mascotAlpha; fm.style.top = Settings.mascotTop + '%';
+  fm.classList.toggle('hidden', !Settings.mascotVisible);
+  document.body.classList.toggle('noanim', !Settings.animations);
+}
+(function floatMascot() {
+  const fm = $('#floatMax'), mc = $('#miniChat'); Mascot.mount(fm); Mascot.mount($('#topMascot'));
+  let startY = 0, startTop = 0, moved = false;
+  fm.addEventListener('pointerdown', (e) => { fm.setPointerCapture(e.pointerId); startY = e.clientY; startTop = fm.getBoundingClientRect().top; moved = false; });
+  fm.addEventListener('pointermove', (e) => { if (!fm.hasPointerCapture(e.pointerId)) return; const dy = e.clientY - startY; if (Math.abs(dy) > 6) moved = true; if (moved) fm.style.top = Math.max(40, Math.min(innerHeight - fm.offsetHeight - 10, startTop + dy)) + 'px'; });
+  fm.addEventListener('pointerup', () => {
+    if (moved) { Settings.mascotTop = Math.round(parseFloat(fm.style.top) / innerHeight * 100); saveSettings(); return; }
+    if (document.body.dataset.screen === 'chat') return;
+    mc.hidden = !mc.hidden; if (!mc.hidden) { Mascot.mood('attn', 1500); $('#miniInput').focus(); }
+  });
+  $('#miniForm').onsubmit = (e) => { e.preventDefault(); const v = $('#miniInput').value; $('#miniInput').value = ''; handleUser(v, $('#miniLog'), true); };
+  // Gesto longo no mascote: esconder
+  let lp; fm.addEventListener('pointerdown', () => lp = setTimeout(() => { if (!moved) { Settings.mascotVisible = false; saveSettings(); applySettings(); mc.hidden = true; toast('Mascote escondido. Reative em Configurações.'); } }, 1200));
+  fm.addEventListener('pointerup', () => clearTimeout(lp));
+})();
+// Mascote cochila após 60 s sem interação
+let idleT; const wake = () => { clearTimeout(idleT); idleT = setTimeout(() => !speaking && Mascot.mood('sleep'), 60000); };
+['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => { if (document.querySelector('.mx.sleep')) Mascot.mood('look'); wake(); }));
+// Toque no mascote nativo (sobre outros apps) abre a conversa
+Native.onOpenChat(() => go('chat'));
+
+applySettings(); wake();
+Native.info().then(i => {
+  if (i.mini) { document.body.classList.add('mini'); history.replaceState({ name: 'chat' }, '', '#chat'); return go('chat', false); }
+  const start = location.hash.slice(1);
+  history.replaceState({ name: 'home' }, '', '#home');
+  go(routes[start] && start !== 'home' ? start : 'chat', false);
+});
+</script>
+</body>
+</html>
