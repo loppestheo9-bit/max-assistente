@@ -18,6 +18,7 @@ function go(name, push = true) {
   $('#backBtn').hidden = name === 'home';
   $('#backBtn').textContent = name === 'chat' ? '☰' : '‹';
   document.body.dataset.screen = name;
+  document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === name));
   view.innerHTML = ''; r(); window.scrollTo(0, 0);
   if (push) history.pushState({ name }, '', '#' + name);
 }
@@ -25,12 +26,57 @@ window.onpopstate = (e) => go((e.state && e.state.name) || 'home', false);
 $('#backBtn').onclick = () => document.body.dataset.screen === 'chat' ? go('home') : history.back();
 
 /* ---------- TELA INICIAL ---------- */
+const IC = {
+  apps: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+  brain: '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+  tool: '<path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3l8-8a4 4 0 0 0-2-2z"/>',
+  play: '<path d="M7 5l12 7-12 7z"/>',
+  book: '<path d="M5 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5zM19 4h-4a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h4z"/>',
+  spark: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+  puzzle: '<path d="M9 4h3a2 2 0 0 1 4 0h3v5a2 2 0 0 1 0 4v6h-5a2 2 0 0 0-4 0H5v-5a2 2 0 0 0 0-4V4z"/>',
+  home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+  crown: '<path d="M3 18l2-10 5 5 2-8 2 8 5-5 2 10z" fill="#E0A24A" stroke="none"/>'
+};
+const ico = (k) => `<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
 routes.home = () => {
   const h = new Date().getHours(), saud = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
-  view.innerHTML = `<div class="hero"><div class="mascot-slot" id="heroM"></div><div><b style="font-size:18px">${saud}!</b><div class="muted">Sou o ${esc(Settings.name)}. Toque num cartão ou fale comigo.</div></div></div>
-  <div class="grid">${SCREENS.map(s => `<div class="card" data-go="${s[0]}"><div class="ic">${s[1]}</div><b>${s[2]}</b><small>${s[3]}</small></div>`).join('')}</div>`;
+  const nome = Settings.userName ? `Olá, ${esc(Settings.userName)}!` : `${saud}!`;
+  const tiles = [['apps', 'apps', 'Aplicativos'], ['camera', 'camera', 'Câmera'], ['pc', 'link', 'Conexões'], ['memory', 'brain', 'Memória'], ['tools', 'tool', 'Ferramentas'], ['ideas', 'play', 'Regras Aqui'], ['ai', 'spark', 'IAs'], ['library', 'book', 'Biblioteca'], ['skills', 'puzzle', 'Habilidades']];
+  const recent = Store.get('chat', []).filter(m => m.who === 'u').slice(-3).reverse();
+  view.innerHTML = `<div class="hhead"><div class="brand"><svg viewBox="0 0 24 24">${IC.crown}</svg>${esc(Settings.name)}<small>Seu assistente virtual</small></div><button class="gear" data-go="settings" aria-label="Configurações"><svg viewBox="0 0 24 24" style="width:24px;stroke:#D9CFC5;fill:none;stroke-width:1.8">${IC.gear}</svg></button></div>
+  <div class="greet" data-go="chat"><b>${nome}</b><span>Como posso te ajudar hoje? 👋</span><div class="gm" id="heroM"></div></div>
+  <div class="tiles">${tiles.map(t => `<div class="tile" data-go="${t[0]}">${ico(t[1])}${t[2]}</div>`).join('')}</div>
+  <div class="recent"><div class="rh"><span>Últimas conversas</span><a data-go="chat">Ver tudo →</a></div>
+  ${recent.map(m => `<div class="ri" data-go="chat"><span class="ic">💬</span><div><b>${esc(m.txt.replace(/^\[foto\]\s*/, '📷 ') || 'Foto')}</b><small class="muted">${new Date(m.t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</small></div>›</div>`).join('') || '<div class="ri" data-go="chat"><span class="ic">✨</span><div><b>Comece uma conversa</b><small class="muted">Toque para falar com o Max</small></div>›</div>'}</div>`;
   Mascot.mount($('#heroM'));
   view.querySelectorAll('[data-go]').forEach(c => c.onclick = () => go(c.dataset.go));
+};
+/* Barra de navegação inferior */
+document.body.insertAdjacentHTML('beforeend', `<nav class="nav">${[['home', 'home', 'Início'], ['chat', 'chat', 'Conversa'], ['ideas', 'bulb', 'Ideias'], ['settings', 'gear', 'Ajustes']].map(n => `<button data-nav="${n[0]}">${ico(n[1])}${n[2]}</button>`).join('')}</nav>`);
+document.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => go(b.dataset.nav));
+
+/* ---------- MINI CARTÃO (abre ao tocar no Max sobre outros apps) ---------- */
+const AI_BTN = [['claude', '✳', '#E07A4F', 'Claude'], ['chatgpt', '◎', '#E8E8E8', 'ChatGPT'], ['gemini', '✦', '#7AA7FF', 'Gemini']];
+routes.mini = () => {
+  view.innerHTML = `<div class="mhead"><div class="mav" id="mav"></div><div style="flex:1"><b>${esc(Settings.name)}</b><span class="dot"></span><div class="muted">${AI.ready() ? 'Online · ' + AI_NAMES[Settings.aiProvider] : 'Online'}</div></div><button class="icon-btn" id="cls" aria-label="Fechar">✕</button></div>
+  <div class="chat-log mlog" id="log"></div><div class="status" id="st"></div>
+  <div class="composer mini-comp"><textarea id="in" rows="1" placeholder="O que você quer fazer?"></textarea>
+   <div class="row"><button type="button" class="icon-btn mic" id="mic" aria-label="Microfone">🎤</button><span style="flex:1"></span><button class="ask" id="send">➤ Perguntar</button></div></div>
+  <div class="aibtns">${AI_BTN.map(a => `<button data-ai="${a[0]}" class="${Settings.aiProvider === a[0] && AI.key(a[0]) ? 'on' : ''}"><i style="color:${a[2]}">${a[1]}</i>${a[3]}</button>`).join('')}</div>`;
+  Mascot.mount($('#mav'));
+  const log = $('#log'), inp = $('#in');
+  const send = () => { const v = inp.value; if (!v.trim()) return; inp.value = ''; handleUser(v, log, true); };
+  $('#send').onclick = send; inp.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } };
+  $('#cls').onclick = () => Native.closeMini();
+  $('#mic').onclick = async () => { const t = await listenInto(inp, $('#st'), $('#mic')); if (t) { inp.value = ''; handleUser(t, log, true); } };
+  view.querySelectorAll('[data-ai]').forEach(b => b.onclick = async () => {
+    const id = b.dataset.ai;
+    if (AI.key(id)) { Settings.aiProvider = id; saveSettings(); go('mini', false); return toast(AI_NAMES[id] + ' selecionado'); }
+    const a = AIS.find(x => x.id === id); try { await Native.openApp(a.pkg); } catch { Native.openUrl(a.url); }
+  });
 };
 
 /* ---------- CONVERSA ---------- */
@@ -317,6 +363,7 @@ routes.settings = () => {
   const f = (id, label, input) => `<label class="muted" for="${id}">${label}</label>${input}<div style="height:10px"></div>`;
   const rng = (id, min, max, st, v) => `<input type="range" id="${id}" min="${min}" max="${max}" step="${st}" value="${v}" style="padding:0">`;
   view.innerHTML = `<div class="panel"><h3>Assistente</h3>
+   ${f('un', 'Seu nome', `<input id="un" value="${esc(Settings.userName || '')}" placeholder="Ex.: Theo">`)}
    ${f('nm', 'Nome do assistente', `<input id="nm" value="${esc(Settings.name)}">`)}
    ${f('lg', 'Idioma', `<select id="lg"><option value="pt-BR">Português (Brasil)</option></select>`)}
    ${f('mom', 'Número da mãe', `<input id="mom" inputmode="tel" value="${esc(Settings.momNumber)}">`)}</div>
@@ -330,21 +377,23 @@ routes.settings = () => {
    ${f('an', 'Animações', `<select id="an"><option value="1">Ativadas</option><option value="0">Desativadas</option></select>`)}
    ${f('th', 'Tema', `<select id="th"><option>escuro</option></select>`)}</div>
   <div class="panel"><h3>Mascote sobre outros aplicativos</h3><p class="muted">Requer a permissão "Sobrepor a outros apps". O Max fica na borda direita; arraste para cima/baixo e toque para abrir a conversa.</p>
+   ${f('om', 'Formato', `<select id="om"><option value="lado">Rostinho espiando no canto direito</option><option value="ilha">Ilha no topo da tela</option></select>`)}
    <div class="muted" id="ovs"></div><div class="btns"><button id="ovp">Conceder permissão</button><button id="ovon">Ativar</button><button class="sec" id="ovoff">Desativar</button></div></div>
   <div class="panel"><h3>Permissões (Xiaomi / Redmi / POCO)</h3><p class="muted">No Xiaomi, libere em <b>Outras permissões</b>: "Exibir janelas pop-up", "Exibir janelas pop-up enquanto em segundo plano" e "Mostrar na tela de bloqueio". Depois ative o <b>Início automático</b> e deixe a bateria em <b>Sem restrições</b>.</p>
    <div class="btns"><button id="mic">🎤 Permitir microfone</button><button id="xp">Outras permissões (Xiaomi)</button><button class="sec" id="xa">Início automático</button><button class="sec" id="xb">Bateria sem restrições</button></div></div>
   <div class="panel"><h3>Permissões e dados</h3><div class="btns"><button class="sec" id="perm">Abrir permissões do app</button><button class="sec" id="mem">Gerenciar memória</button><button class="danger" id="wipe">Apagar todos os dados locais</button></div></div>
   <div class="panel"><h3>Sobre</h3><p class="muted">Max 1.0.0 — assistente pessoal. Dados guardados apenas neste aparelho. ${Native.isApp ? 'Rodando como app Android.' : 'Rodando no navegador (recursos nativos desativados).'}</p></div>`;
+  $('#om').value = Settings.overlayMode || 'lado';
   $('#sp').value = Settings.speakReplies ? '1' : '0'; $('#mv').value = Settings.mascotVisible ? '1' : '0'; $('#an').value = Settings.animations ? '1' : '0';
   const bind = (id, key, conv = (v) => v) => $('#' + id).onchange = $('#' + id).oninput = () => { Settings[key] = conv($('#' + id).value); saveSettings(); applySettings(); };
-  bind('nm', 'name'); bind('mom', 'momNumber', v => v.replace(/\D/g, '')); bind('sp', 'speakReplies', v => v === '1');
+  bind('nm', 'name'); bind('un', 'userName'); bind('om', 'overlayMode'); bind('mom', 'momNumber', v => v.replace(/\D/g, '')); bind('sp', 'speakReplies', v => v === '1');
   bind('vv', 'voiceVol', Number); bind('vr', 'voiceRate', Number); bind('ms', 'mascotSize', Number); bind('ma', 'mascotAlpha', Number); bind('mt', 'mascotTop', Number);
   bind('mv', 'mascotVisible', v => v === '1'); bind('an', 'animations', v => v === '1');
   $('#tv').onclick = () => Native.speak(`Olá, eu sou o ${Settings.name}.`, { rate: Settings.voiceRate, volume: Settings.voiceVol });
   const ovStatus = () => Native.overlayPermission().then(r => $('#ovs').textContent = r.granted ? 'Permissão concedida ✔' : 'Permissão ainda não concedida.').catch(e => $('#ovs').textContent = e.message);
   ovStatus();
   $('#ovp').onclick = () => Native.requestOverlay().then(ovStatus).catch(e => toast(e.message));
-  $('#ovon').onclick = () => Native.startOverlay(Settings.mascotSize, Settings.mascotAlpha).then(() => toast('Mascote ativo sobre outros apps.')).catch(e => toast(e.message, 4000));
+  $('#ovon').onclick = () => Native.startOverlay(Settings.mascotSize, Settings.mascotAlpha, Settings.overlayMode || 'lado').then(() => toast('Mascote ativo sobre outros apps.')).catch(e => toast(e.message, 4000));
   $('#ovoff').onclick = () => Native.stopOverlay().then(() => toast('Mascote flutuante desativado.')).catch(e => toast(e.message));
   $('#mic').onclick = () => Native.micPermission().then(r => toast(r.granted ? 'Microfone liberado ✔' : 'Microfone negado. Libere nas permissões do app.')).catch(e => toast(e.message));
   $('#xp').onclick = () => Native.xiaomiPermissions().catch(e => toast(e.message));
@@ -386,8 +435,8 @@ Native.onOpenChat(() => go('chat'));
 
 applySettings(); wake();
 Native.info().then(i => {
-  if (i.mini) { document.body.classList.add('mini'); history.replaceState({ name: 'chat' }, '', '#chat'); return go('chat', false); }
+  if (i.mini) { document.body.classList.add('mini'); history.replaceState({ name: 'mini' }, '', '#mini'); return go('mini', false); }
   const start = location.hash.slice(1);
   history.replaceState({ name: 'home' }, '', '#home');
-  go(routes[start] && start !== 'home' ? start : 'chat', false);
+  go(routes[start] && start !== 'mini' ? start : 'home', false);
 });

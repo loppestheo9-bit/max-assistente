@@ -29,7 +29,7 @@ const Native = (() => {
     },
     overlayPermission: () => P ? P.overlayPermission() : needApp('sobreposição'),
     requestOverlay: () => P ? P.requestOverlay() : needApp('sobreposição'),
-    startOverlay: (size, alpha) => P ? P.startOverlay({ size, alpha }) : needApp('mascote sobre outros apps'),
+    startOverlay: (size, alpha, mode) => P ? P.startOverlay({ size, alpha, mode }) : needApp('mascote sobre outros apps'),
     stopOverlay: () => P ? P.stopOverlay() : needApp('mascote sobre outros apps'),
     openAppSettings: () => P ? P.openAppSettings() : needApp('configurações'),
     info: () => P ? P.info() : Promise.resolve({ mini: false, manufacturer: 'navegador' }),

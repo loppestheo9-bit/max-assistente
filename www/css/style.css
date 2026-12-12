@@ -54,7 +54,7 @@ summary{cursor:pointer;font-weight:600}
 .mx.happy .eye{transform:scaleY(.45)}
 .mx.sleep .eye{transform:scaleY(.1);animation:none}
 .mx.talk .stache{animation:talk .25s infinite alternate;transform-box:fill-box;transform-origin:center}
-.mx.doubt .browR{transform:translateY(-4px)}
+.mx.doubt .browR{opacity:1}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 @keyframes look{0%,40%{transform:none}45%,60%{transform:translateX(-3px)}65%,80%{transform:translateX(3px)}85%{transform:none}}
 @keyframes talk{to{transform:scaleY(.7) translateY(1px)}}
@@ -82,3 +82,44 @@ body.mini .chat-log{min-height:0}
 .msg .thumb.big{max-width:100%;margin-top:8px}
 .msg.m{background:none;padding-left:0;max-width:100%;line-height:1.6}
 .msg.u{border-radius:18px;background:var(--p2)}
+
+/* ---- Visual novo (inspirado no mockup) ---- */
+:root{--acc:#C9925B}
+body[data-screen=home] .top{display:none}
+.hhead{display:flex;align-items:flex-start;justify-content:space-between;margin:8px 0 18px}
+.brand{font-size:44px;font-weight:700;line-height:1;color:#E9DED3;position:relative;letter-spacing:-.5px}
+.brand svg{position:absolute;left:2px;top:-16px;width:26px}
+.brand small{display:block;font-size:16px;font-weight:400;color:var(--tx2);margin-top:6px;letter-spacing:0}
+.gear{width:46px;height:46px;border-radius:14px;background:var(--p1);border:1px solid #3a342f;display:flex;align-items:center;justify-content:center}
+.greet{position:relative;overflow:hidden;background:linear-gradient(135deg,#2c2621,#1d1a17);border:1px solid #3a342f;border-radius:24px;padding:24px 20px;margin-bottom:16px;cursor:pointer}
+.greet b{font-size:30px;display:block}.greet span{color:var(--tx2);font-size:17px}
+.greet .gm{position:absolute;right:-14px;bottom:-10px;width:92px;height:92px;opacity:.95}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.tile{background:var(--p1);border:1px solid #2f2a26;border-radius:18px;padding:16px 6px;text-align:center;cursor:pointer;font-size:14px}
+.tile svg{width:30px;height:30px;display:block;margin:0 auto 8px;stroke:#D9CFC5;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile:active,.greet:active{transform:scale(.97)}
+.recent{background:var(--p1);border:1px solid #2f2a26;border-radius:20px;padding:6px 14px}
+.recent .rh{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-weight:600}
+.recent .rh a{color:var(--acc);font-weight:400;cursor:pointer}
+.ri{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #2a2622;cursor:pointer}
+.ri .ic{width:40px;height:40px;border-radius:12px;background:var(--p2);display:flex;align-items:center;justify-content:center;flex:none}
+.ri div{flex:1;min-width:0}.ri b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#141210;border-top:1px solid #2a2622;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:7}
+.nav button{flex:1;background:none;color:var(--tx2);font-size:12px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav button.on{color:var(--acc)}
+body[data-screen=chat] .nav,body.mini .nav{display:none}
+.float-max{right:-14px;border-radius:30%}
+/* Mini cartão (janela sobre outros apps) */
+body.mini{background:linear-gradient(160deg,#2a241f,#1a1715);min-height:100vh}
+body.mini main{padding:14px 14px 0}
+.mhead{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.mav{width:58px;height:58px;flex:none}.mhead b{font-size:20px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3bc46b;margin-left:4px}
+.mlog{max-height:38vh;overflow:auto;min-height:0;margin-bottom:10px}
+.mini-comp{margin-bottom:10px}
+.ask{border-radius:16px;background:#4a3f37;padding:10px 16px}
+.aibtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-bottom:12px}
+.aibtns button{background:var(--p2);border:1px solid #3a342f;border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px}
+.aibtns button.on{border-color:var(--acc)}
+.aibtns i{font-style:normal;font-size:22px;line-height:1}

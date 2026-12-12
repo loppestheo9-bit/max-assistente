@@ -8,7 +8,7 @@ const Store = {
   wipe() { lsKeys().filter(k => k.startsWith('max.')).forEach(k => LS.removeItem(k)); },
   log(txt) { const a = Store.get('activity', []); a.unshift({ t: Date.now(), txt }); Store.set('activity', a.slice(0, 200)); }
 };
-const DEFAULT_SETTINGS = { name: 'Max', lang: 'pt-BR', speakReplies: true, voiceVol: 1, voiceRate: 1, mascotSize: 56, mascotAlpha: 1, mascotTop: 60, mascotVisible: true, animations: true, theme: 'escuro', momNumber: '', aiProxyUrl: '', aiProvider: 'claude', aiModels: {} };
+const DEFAULT_SETTINGS = { name: 'Max', lang: 'pt-BR', speakReplies: true, voiceVol: 1, voiceRate: 1, mascotSize: 56, mascotAlpha: 1, mascotTop: 60, mascotVisible: true, animations: true, theme: 'escuro', momNumber: '', aiProxyUrl: '', aiProvider: 'claude', aiModels: {}, userName: '', overlayMode: 'lado' };
 const Settings = Object.assign({}, DEFAULT_SETTINGS, Store.get('settings', {}));
 function saveSettings() { Store.set('settings', Settings); }
 

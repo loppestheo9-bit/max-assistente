@@ -168,7 +168,7 @@ class MaxNativePlugin : Plugin() {
 
     @PluginMethod fun startOverlay(call: PluginCall) {
         if (!Settings.canDrawOverlays(context)) return call.reject("Conceda a permissão \"Sobrepor a outros apps\" primeiro.")
-        val i = Intent(context, OverlayService::class.java).putExtra("size", call.getInt("size", 56)).putExtra("alpha", call.getFloat("alpha", 1f))
+        val i = Intent(context, OverlayService::class.java).putExtra("size", call.getInt("size", 56)).putExtra("alpha", call.getFloat("alpha", 1f)).putExtra("mode", call.getString("mode", "lado"))
         ContextCompat.startForegroundService(context, i)
         context.getSharedPreferences("max", Context.MODE_PRIVATE).edit().putBoolean("overlay", true).apply()
         call.resolve()

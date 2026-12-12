@@ -5,16 +5,21 @@ import android.view.Gravity
 import android.view.WindowManager
 import com.getcapacitor.BridgeActivity
 
-/** Janela pequena de conversa que abre por cima de qualquer app ao tocar na barrinha do Max. */
+/** Cartão pequeno de conversa que abre por cima de qualquer app ao tocar no Max. */
 class MiniChatActivity : BridgeActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         registerPlugin(MaxNativePlugin::class.java)
         super.onCreate(savedInstanceState)
         val dm = resources.displayMetrics
-        window.setLayout((dm.widthPixels * 0.9).toInt(), (dm.heightPixels * 0.62).toInt())
-        window.setGravity(Gravity.BOTTOM or Gravity.END)
+        val island = intent.getStringExtra("mode") == "ilha"
+        window.setLayout((dm.widthPixels * (if (island) 0.94 else 0.86)).toInt(), (dm.heightPixels * 0.5).toInt())
+        window.attributes = window.attributes.apply {
+            if (island) { gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL; y = (48 * dm.density).toInt() }
+            else { gravity = Gravity.TOP or Gravity.END; x = (40 * dm.density).toInt()
+                y = (intent.getIntExtra("y", dm.heightPixels / 3) - 80 * dm.density).toInt().coerceIn(40, (dm.heightPixels * 0.45).toInt()) }
+        }
         window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
-        window.setDimAmount(0.25f)
+        window.setDimAmount(0.2f)
         setFinishOnTouchOutside(true)
     }
 }
